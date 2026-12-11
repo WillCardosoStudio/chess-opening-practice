@@ -226,8 +226,9 @@ button {
 }
 
 .actions {
-  margin-top: 16px;
+  margin-top: 12px;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 

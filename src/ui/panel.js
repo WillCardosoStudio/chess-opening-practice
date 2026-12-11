@@ -14,18 +14,14 @@ function el(tag, className, text) {
 // moves:    { list: ['e4', 'e5', ...], current: index of the highlighted move or -1,
 //             onSelect(index) (optional: makes the moves clickable) } (optional)
 // actions:  [{ label, onClick, disabled }] buttons (optional)
+//
+// Order on screen: status, buttons, detail, feedback, move list.
 export function renderPanel(container, { status, detail, feedback, moves, actions = [] }) {
   container.replaceChildren();
   container.append(el('p', 'status', status));
-  if (detail) container.append(el('p', 'detail', detail));
 
-  if (feedback) {
-    const box = el('div', `feedback feedback-${feedback.kind}`);
-    box.append(el('p', 'feedback-title', feedback.title));
-    for (const text of feedback.paragraphs) box.append(el('p', null, text));
-    container.append(box);
-  }
-
+  // Buttons go near the top, so they stay in the same place however long
+  // the explanation below them is.
   if (actions.length) {
     const row = el('div', 'actions');
     for (const action of actions) {
@@ -36,6 +32,15 @@ export function renderPanel(container, { status, detail, feedback, moves, action
       row.append(button);
     }
     container.append(row);
+  }
+
+  if (detail) container.append(el('p', 'detail', detail));
+
+  if (feedback) {
+    const box = el('div', `feedback feedback-${feedback.kind}`);
+    box.append(el('p', 'feedback-title', feedback.title));
+    for (const text of feedback.paragraphs) box.append(el('p', null, text));
+    container.append(box);
   }
 
   if (moves && moves.list.length) container.append(renderMoveList(moves));
