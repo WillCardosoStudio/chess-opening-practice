@@ -17,7 +17,7 @@ import { renderSidebar } from './ui/sidebar.js';
 import { renderPanel } from './ui/panel.js';
 import { renderMixedSetup } from './ui/mixedSetup.js';
 import { closeMenu, openMenu } from './ui/menu.js';
-import { isSoundOn, playMoveSound, setSoundOn } from './sound.js';
+import { SOUND_STYLES, getSoundStyle, isSoundOn, playMoveSound, setSoundOn, setSoundStyle } from './sound.js';
 
 document.getElementById('not-loaded')?.remove();
 
@@ -398,10 +398,22 @@ function showMixedResults() {
 // ---------- Settings ----------
 
 const soundSetting = document.getElementById('sound-setting');
+const soundStyleSetting = document.getElementById('sound-style-setting');
+
+for (const [name, style] of Object.entries(SOUND_STYLES)) {
+  soundStyleSetting.append(new Option(style.label, name, false, name === getSoundStyle()));
+}
 soundSetting.checked = isSoundOn();
+soundStyleSetting.disabled = !isSoundOn();
+
 soundSetting.addEventListener('change', () => {
   setSoundOn(soundSetting.checked);
+  soundStyleSetting.disabled = !soundSetting.checked;
   if (soundSetting.checked) playMoveSound('e4'); // a sample, so you hear what it sounds like
+});
+soundStyleSetting.addEventListener('change', () => {
+  setSoundStyle(soundStyleSetting.value);
+  playMoveSound('e4'); // a sample of the new style
 });
 
 // ---------- Start ----------
