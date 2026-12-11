@@ -57,7 +57,7 @@ export default {
           why: "Supports e4 and stops ...Ng4, which would harass the bishop on e3. It also prepares g4.",
         },
         { move: "Be7", why: "Develops and prepares to castle." },
-        { move: "Qd2", why: "Connects the bishop and queen and prepares to castle queenside." },
+        { move: "Qd2", why: "Lines up the queen behind the bishop and prepares to castle queenside." },
         {
           move: "O-O",
           why: "Castles. With White castling on the other side, both sides will race to attack the enemy king.",
@@ -141,9 +141,9 @@ export default {
         { move: "Be3", why: "White defends d4." },
         {
           move: "cxd4",
-          why: "Releases the tension before White can play c4 to kick the queen, or dxc5.",
+          why: "Trades pawns before White can play c4 to chase the queen, or take on c5.",
         },
-        { move: "cxd4", why: "White takes back, getting an isolated d-pawn." },
+        { move: "cxd4", why: "White takes back, getting an isolated d-pawn (a pawn with no White pawns on the files next to it)." },
         {
           move: "Be7",
           why: "Develops and prepares to castle. Black will aim at the isolated d4 pawn, which can't be defended by other pawns.",

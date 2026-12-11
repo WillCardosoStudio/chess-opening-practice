@@ -58,12 +58,12 @@ export default {
         { move: "Nc3", why: "White develops and defends e4." },
         {
           move: "dxe4",
-          why: "Takes the pawn, so the light-squared bishop can come out with gain of time.",
+          why: "Takes the pawn, so the light-squared bishop can come out to f5 and attack the knight that takes back.",
         },
         { move: "Nxe4", why: "White takes back with the knight, which now stands in the center." },
         {
           move: "Bf5",
-          why: "The Classical: develops the bishop with gain of time by attacking the knight.",
+          why: "The Classical: develops the bishop and attacks the knight at the same time, so White has to spend a move on it.",
         },
         { move: "Ng3", why: "White moves the knight and attacks the bishop." },
         { move: "Bg6", why: "Keeps the bishop on its good diagonal." },
@@ -79,7 +79,7 @@ export default {
         { move: "Nd7", why: "Develops and controls e5, stopping Ne5 from attacking the bishop." },
         { move: "h5", why: "White gains space on the kingside and pushes the bishop back." },
         { move: "Bh7", why: "The only good retreat." },
-        { move: "Bd3", why: "White offers to trade off Black's good bishop." },
+        { move: "Bd3", why: "White offers to trade off Black's active light-squared bishop." },
         {
           move: "Bxd3",
           why: "Trades. Otherwise White would take on h7 and wreck Black's kingside.",
@@ -100,7 +100,7 @@ export default {
         { move: "d5" },
         {
           move: "exd5",
-          why: "The Exchange Variation: White releases the tension.",
+          why: "The Exchange Variation: White trades pawns in the center.",
         },
         {
           move: "cxd5",

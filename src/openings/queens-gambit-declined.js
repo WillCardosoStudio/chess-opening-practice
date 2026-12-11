@@ -6,7 +6,7 @@ export default {
   name: "Queen's Gambit Declined",
   side: "black",
   description:
-    "Black's classical answer to 1.d4: hold the d5 pawn with ...e6, develop solidly, and equalize.",
+    "Black's classical answer to 1.d4: hold the d5 pawn with ...e6, develop solidly, and reach an equal position.",
   variations: [
     {
       name: "Tartakower (4.Bg5)",
@@ -34,7 +34,7 @@ export default {
           move: "b6",
           why: "The Tartakower: prepares ...Bb7 to solve Black's main problem in the QGD, the light-squared bishop.",
         },
-        { move: "cxd5", why: "White releases the tension before ...Bb7." },
+        { move: "cxd5", why: "White trades pawns in the center before ...Bb7." },
         {
           move: "Nxd5",
           why: "Takes back with the knight, offering trades that free Black's position.",
@@ -59,7 +59,7 @@ export default {
         { move: "Nf6" },
         {
           move: "cxd5",
-          why: "The Exchange Variation: White fixes the pawn structure, planning a minority attack on the queenside later.",
+          why: "The Exchange Variation: White fixes the pawn structure, planning to push the queenside pawns later (the minority attack) to create weaknesses in Black's pawns.",
         },
         {
           move: "exd5",
@@ -77,7 +77,7 @@ export default {
           move: "Nbd7",
           why: "Develops. On d7 the knight can go to f8 and g6 to help defend the kingside.",
         },
-        { move: "Qc2", why: "White connects the bishop and queen against h7." },
+        { move: "Qc2", why: "White lines up the queen behind the bishop, both aiming at h7." },
         { move: "O-O", why: "Castles to safety." },
         {
           move: "Nge2",
@@ -85,7 +85,7 @@ export default {
         },
         {
           move: "Re8",
-          why: "Puts the rook on the half-open e-file and makes room for ...Nf8, defending h7.",
+          why: "Puts the rook on the e-file, which has no Black pawn on it, and makes room for ...Nf8, defending h7.",
         },
       ],
     },

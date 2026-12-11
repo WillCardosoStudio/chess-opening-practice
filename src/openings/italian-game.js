@@ -32,7 +32,7 @@ export default {
           why: 'Develops a piece toward the center and attacks the e5 pawn straight away, so Black has to respond.',
           mistakes: {
             Qh5:
-              'Bringing the queen out this early is a beginner trap. Black simply defends with ...Nc6 and ...g6, then gains time by attacking the queen with ...Nf6 while developing.',
+              'Bringing the queen out this early (hoping for a quick checkmate on f7) is a beginner\'s trick. Black simply defends with ...Nc6 and ...g6, then gains time by attacking the queen with ...Nf6 while developing.',
           },
         },
         {
@@ -53,7 +53,7 @@ export default {
         },
         {
           move: 'c3',
-          why: 'Prepares d2-d4 to build a big pawn center, and gives the queen a path to b3 to add pressure to f7.',
+          why: 'Prepares d4 to build a big pawn center, and gives the queen a path to b3 to add pressure to f7.',
         },
         {
           move: 'Nf6',
@@ -77,11 +77,11 @@ export default {
         },
         {
           move: 'Re1',
-          why: 'Puts the rook behind the e4 pawn to support it, and prepares the knight maneuver Nbd2-f1-g3, which needs f1 to be empty.',
+          why: 'Puts the rook behind the e4 pawn to support it, and makes room for a knight trip from b1 to d2, f1 and g3, which needs the f1 square to be empty.',
         },
         {
           move: 'a6',
-          why: 'Makes room for the bishop to retreat to a7, where it stays on the strong a7-g1 diagonal and can\'t be traded off by Na4 or hit by b4.',
+          why: 'Makes room for the bishop to retreat to a7. There it stays on its strong diagonal aimed at f2, safe from being chased by White\'s pawns (b4 or d4).',
         },
         {
           move: 'Bb3',
@@ -89,14 +89,14 @@ export default {
         },
         {
           move: 'Ba7',
-          why: 'Tucks the bishop away on a7, ready for White\'s d4, while it keeps aiming at f2.',
+          why: 'Tucks the bishop away on a7, where White\'s pawn push d4 won\'t hit it, while it keeps aiming at f2.',
         },
         {
           move: 'h3',
           why: 'Stops ...Bg4, which would pin the knight on f3 to the queen, and stops ...Ng4 from attacking f2.',
           mistakes: {
             Bg5:
-              'Bg5 pins the knight, but Black kicks it with ...h6 and the bishop has to decide whether to give itself up for the knight. White first makes the position safe with h3.',
+              'Bg5 pins the knight, but Black kicks it with ...h6 and the bishop has to either trade itself for the knight or retreat. White first makes the position safe with h3.',
           },
         },
         {
@@ -105,7 +105,7 @@ export default {
         },
         {
           move: 'Nbd2',
-          why: 'Starts the typical Italian knight maneuver: Nbd2-f1-g3, where the knight helps attack on the kingside and supports a later d4.',
+          why: 'Starts the typical Italian knight trip: d2, then f1, then g3. From g3 the knight defends e4 and helps attack on the kingside (it can jump to f5).',
         },
       ],
     },
@@ -124,10 +124,10 @@ export default {
         },
         {
           move: 'Ng5',
-          why: 'Attacks f7 a second time, together with the bishop. Black can\'t defend it with a piece in time, so they must block the bishop\'s line.',
+          why: 'Attacks f7 a second time, together with the bishop. Black has no comfortable way to defend it, so the usual answer is to block the bishop\'s line.',
           mistakes: {
             Nc3:
-              'Nc3 is solid and perfectly playable (it leads to the Four Knights type of position), but the book move Ng5 is the direct test: it attacks f7 twice and forces Black to act.',
+              'Nc3 is solid and perfectly playable (it leads to a calm position with all four knights developed), but the book move Ng5 is the direct test: it attacks f7 twice and forces Black to act.',
           },
         },
         {
@@ -136,7 +136,7 @@ export default {
         },
         {
           move: 'exd5',
-          why: 'Takes the pawn, and now the d5 pawn keeps the bishop\'s line toward f7 closed for Black.',
+          why: 'Wins a pawn. Black has to be careful taking back, because ...Nxd5 would open the bishop\'s line to f7 again.',
         },
         {
           move: 'Na5',
@@ -172,11 +172,11 @@ export default {
         },
         {
           move: 'e4',
-          why: 'Kicks the knight again with a pawn, gaining more space and time. This is Black\'s compensation for the pawn.',
+          why: 'Kicks the knight again with a pawn, gaining more space and time. This activity is what Black gets in return for the pawn.',
         },
         {
           move: 'Ne5',
-          why: 'Jumps to a strong central square, where it can\'t be kicked by a pawn and blocks Black\'s play in the center.',
+          why: 'Jumps to a strong central square. Black has no d-pawn left to chase it away, and from e5 the knight blocks Black\'s play in the center and eyes c6 and f7.',
         },
       ],
     },

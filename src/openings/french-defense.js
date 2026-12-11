@@ -27,7 +27,7 @@ export default {
         },
         {
           move: "c5",
-          why: "Attacks the base of White's pawn chain at d4. In the French, Black always hits the chain at its base.",
+          why: "Attacks the base of White's pawn chain at d4. In the French, Black usually attacks the chain at its base.",
           mistakes: {
             Nc6: "...Nc6 is natural, but the most important move in the Advance French is ...c5, which attacks d4, the base of White's chain.",
           },
@@ -63,7 +63,7 @@ export default {
         { move: "d5" },
         {
           move: "exd5",
-          why: "The Exchange Variation: White releases the tension, leading to a symmetrical, calm position.",
+          why: "The Exchange Variation: White trades pawns in the center, leading to a calm position where both sides' pawns mirror each other.",
         },
         {
           move: "exd5",
@@ -127,14 +127,14 @@ export default {
           move: "a6",
           why: "Prepares ...b5 to gain space on the queenside, and keeps White's pieces off b5.",
         },
-        { move: "Qd2", why: "White connects the rooks and prepares to castle queenside." },
+        { move: "Qd2", why: "White prepares to castle queenside." },
         { move: "b5", why: "Gains queenside space, where Black will attack." },
         { move: "dxc5", why: "White takes, to use d4 for a piece." },
         {
           move: "Bxc5",
           why: "Takes back, developing the bishop to a strong diagonal.",
         },
-        { move: "Bxc5", why: "White trades off Black's good bishop." },
+        { move: "Bxc5", why: "White trades off Black's best bishop (the one not blocked by Black's own pawns)." },
         {
           move: "Nxc5",
           why: "Takes back with the knight, which is strong on c5 and eyes the e4 and d3 squares.",

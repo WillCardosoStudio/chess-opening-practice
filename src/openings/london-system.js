@@ -47,7 +47,7 @@ export default {
           move: "Bd3",
           why: "Develops the light-squared bishop toward Black's kingside, aiming at h7.",
         },
-        { move: "c5", why: "Black's main break: attacks d4 to fight for the center." },
+        { move: "c5", why: "Black's main pawn push: attacks d4 to fight for the center." },
         {
           move: "c3",
           why: "Supports d4 with a pawn, completing the London's pawn triangle (c3, d4, e3).",
@@ -139,7 +139,7 @@ export default {
         { move: "O-O", why: "Black castles to safety." },
         {
           move: "Be2",
-          why: "Against ...g6 the bishop goes to e2 instead of d3, because there is no h7 pawn to aim at, and on d3 it could be hit by ...e5-e4.",
+          why: "Against ...g6 the bishop goes to e2 instead of d3, because there is no h7 pawn to aim at, and on d3 it could be hit if Black's e-pawn advances to e4.",
         },
         {
           move: "d6",

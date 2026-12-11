@@ -17,7 +17,7 @@ export default {
           move: "Nf3",
           why: "Develops toward the center and attacks the e5 pawn.",
           mistakes: {
-            Qh5: "Bringing the queen out this early lets Black develop with gain of time by attacking it (...Nc6, ...g6, ...Nf6).",
+            Qh5: "Bringing the queen out this early lets Black develop pieces while attacking it (...Nc6, ...g6, ...Nf6), so Black gains time.",
           },
         },
         { move: "Nc6", why: "Defends e5 while developing." },
@@ -34,9 +34,9 @@ export default {
         },
         {
           move: "Ba4",
-          why: "Keeps the bishop and the pin-like pressure on c6. Taking on c6 isn't a real threat yet, because after Bxc6 dxc6 Nxe5, Black wins the pawn back with ...Qd4.",
+          why: "Keeps the bishop and the pressure on the knight on c6. Taking on c6 isn't a real threat yet, because after Bxc6 dxc6 Nxe5, Black wins the pawn back with ...Qd4.",
           mistakes: {
-            Bxc6: "Bxc6 is the Exchange Variation, a real opening, but it gives up the bishop pair. The main line keeps the bishop with Ba4.",
+            Bxc6: "Bxc6 is the Exchange Variation, a real opening, but it gives up a bishop for a knight, leaving Black with both bishops. The main line keeps the bishop with Ba4.",
           },
         },
         { move: "Nf6", why: "Develops and counterattacks the e4 pawn." },
@@ -58,7 +58,7 @@ export default {
         },
         {
           move: "Bb3",
-          why: "Retreats to the a2-g8 diagonal, where the bishop aims at f7 again.",
+          why: "Retreats to b3, where the bishop aims at f7, the weak point next to Black's king.",
         },
         {
           move: "d6",
@@ -120,7 +120,7 @@ export default {
         },
         {
           move: "c3",
-          why: "Makes a retreat square on c2 for the bishop, so it stays on the important b1-h7 diagonal, and supports a later Nbd2 to challenge e4.",
+          why: "Makes a retreat square on c2 for the bishop, so it can stay aimed at Black's kingside if it gets chased. White plans Nbd2 next to challenge the strong knight on e4.",
         },
       ],
     },
@@ -158,7 +158,7 @@ export default {
         },
         {
           move: "dxc6",
-          why: "Takes back toward the center, opening the d-file and the diagonal for the light-squared bishop.",
+          why: "Takes back with the d-pawn, opening the d-file and the diagonal for the light-squared bishop.",
         },
         {
           move: "dxe5",
@@ -170,7 +170,7 @@ export default {
         },
         {
           move: "Qxd8+",
-          why: "Trades queens. This leads to the famous Berlin endgame: Black's king has lost the right to castle, while White has a healthy kingside pawn majority.",
+          why: "Trades queens. This leads to the famous Berlin endgame: Black's king must take back and loses the right to castle, while White has an extra pawn on the kingside (four against three).",
         },
         {
           move: "Kxd8",

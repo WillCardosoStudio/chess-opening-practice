@@ -27,7 +27,7 @@ export default {
           move: "e6",
           why: "The Queen's Gambit Declined: Black defends d5 with a pawn and keeps a strong foothold in the center.",
         },
-        { move: "Nc3", why: "Develops and adds a third attacker to d5." },
+        { move: "Nc3", why: "Develops and adds a second attacker to d5." },
         { move: "Nf6", why: "Develops and defends d5 again." },
         {
           move: "Bg5",
@@ -39,14 +39,14 @@ export default {
           why: "Opens the way for the light-squared bishop and firmly supports d4.",
         },
         { move: "O-O", why: "Black castles to safety." },
-        { move: "Nf3", why: "Develops the last minor piece and gets ready to castle." },
+        { move: "Nf3", why: "Develops the knight and gets ready to castle." },
         {
           move: "h6",
           why: "Asks the bishop to decide: take the knight, or retreat.",
         },
         {
           move: "Bh4",
-          why: "Keeps the pin. Taking on f6 would give Black the bishop pair for free.",
+          why: "Keeps the pin. Taking on f6 would give up the bishop for a knight without being forced to, leaving Black with both bishops.",
         },
         {
           move: "b6",
@@ -54,7 +54,7 @@ export default {
         },
         {
           move: "cxd5",
-          why: "Releases the tension now, before ...Bb7 is played. The trades that follow lead to a position where White has a clear plan.",
+          why: "Trades pawns in the center now, before ...Bb7 is played. The trades that follow lead to a position where White has a clear plan.",
         },
         {
           move: "Nxd5",
@@ -69,7 +69,7 @@ export default {
         },
         {
           move: "Rc1",
-          why: "Takes the open c-file, aiming at the c7 pawn and the c6 square, which Black's pawns no longer protect well.",
+          why: "Puts the rook on the c-file, which has no White pawn on it, aiming at the c7 pawn and the c6 square, which Black's pawns no longer protect well.",
         },
       ],
     },
@@ -94,7 +94,7 @@ export default {
         },
         { move: "e6", why: "Opens the way for Black's dark-squared bishop and gets ready to castle." },
         { move: "Bxc4", why: "Wins the pawn back while developing the bishop." },
-        { move: "c5", why: "Black's key break: attacks d4 and fights for the center." },
+        { move: "c5", why: "Black's key pawn move: attacks d4 and fights for the center." },
         { move: "O-O", why: "Castles to safety before the center opens up." },
         {
           move: "a6",
@@ -111,7 +111,7 @@ export default {
         },
         {
           move: "cxd4",
-          why: "Releases the tension in the center before White plays dxc5 or e4.",
+          why: "Trades pawns in the center before White can play dxc5 or e4.",
         },
         {
           move: "Rd1",
@@ -120,12 +120,12 @@ export default {
         { move: "Be7", why: "Develops and prepares to castle." },
         {
           move: "exd4",
-          why: "Recaptures. White gets an isolated d-pawn: a weakness in an endgame, but it gives White space and active pieces now.",
+          why: "Recaptures. White gets an isolated d-pawn (no White pawns on the files next to it can protect it). It can become a weakness later, but it gives White space and active pieces now.",
         },
         { move: "O-O", why: "Black castles to safety." },
         {
           move: "Nc3",
-          why: "Develops the last minor piece. White's pieces are aimed at the center, with d5 as a possible break.",
+          why: "Develops the last minor piece. White's pieces are aimed at the center, and the d-pawn may push to d5 to open the position.",
         },
       ],
     },
@@ -137,7 +137,7 @@ export default {
         { move: "c4" },
         {
           move: "c6",
-          why: "The Slav Defense: Black defends d5 with the c-pawn, which keeps the c8 bishop's diagonal open (unlike ...e6).",
+          why: "The Slav Defense: Black defends d5 with the c-pawn, which keeps the light-squared bishop's diagonal open (...e6 would block it).",
         },
         {
           move: "Nf3",
