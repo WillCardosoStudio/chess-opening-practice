@@ -6,15 +6,28 @@
     <title>Chess Opening Practice</title>
   </head>
   <body>
-    <main class="app">
-      <h1>Chess Opening Practice</h1>
-      <div id="board" class="board"></div>
-      <!-- Removed by main.js once the app starts. If you can see it, the app didn't load. -->
-      <p id="not-loaded">
-        The app hasn't loaded. Don't open this file directly: start the server with
-        <code>npm run dev</code> and go to <strong>http://localhost:5173</strong>.
-      </p>
-    </main>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>Chess Opening Practice</h1>
+        <nav id="opening-list"></nav>
+      </aside>
+
+      <main class="main">
+        <header class="trainer-header">
+          <h2 id="title"></h2>
+          <p id="subtitle"></p>
+        </header>
+        <div class="trainer">
+          <div id="board" class="board"></div>
+          <section id="panel" class="panel"></section>
+        </div>
+        <!-- Removed by main.js once the app starts. If you can see it, the app didn't load. -->
+        <p id="not-loaded">
+          The app hasn't loaded. Don't open this file directly: start the server with
+          <code>npm run dev</code> and go to <strong>http://localhost:5173</strong>.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

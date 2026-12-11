@@ -2,26 +2,260 @@
   box-sizing: border-box;
 }
 
+:root {
+  --bg: #262421;
+  --sidebar-bg: #1d1b19;
+  --panel-bg: #302e2b;
+  --hover: #3a3733;
+  --text: #e8e6e3;
+  --muted: #a39e98;
+  --accent: #81b64c;
+  --wrong: #e06c5a;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, sans-serif;
-  background: #262421;
-  color: #e8e6e3;
+  background: var(--bg);
+  color: var(--text);
 }
 
-.app {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 24px 16px;
+button {
+  font: inherit;
+  color: inherit;
 }
 
-h1 {
-  font-size: 1.6rem;
-  margin: 0 0 16px;
+/* ---------- Page layout: sidebar on the left, trainer on the right ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--sidebar-bg);
+  padding: 20px 12px;
+  overflow-y: auto;
+}
+
+.sidebar h1 {
+  font-size: 1.2rem;
+  margin: 0 8px 20px;
+}
+
+.main {
+  padding: 20px 24px;
+}
+
+/* ---------- Opening list ---------- */
+
+.group-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 20px 8px 6px;
+}
+
+.opening summary,
+.opening-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.opening summary {
+  cursor: pointer;
+  list-style: none; /* hide the default triangle; we draw our own below */
+}
+
+.opening summary::-webkit-details-marker {
+  display: none;
+}
+
+.opening summary::before {
+  content: '▸';
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.opening[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.opening summary .opening-name {
+  flex: 1;
+}
+
+.opening summary:hover {
+  background: var(--hover);
+}
+
+.opening-empty {
+  color: var(--muted);
+  cursor: default;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--panel-bg);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.variation-list {
+  list-style: none;
+  margin: 2px 0 8px;
+  padding: 0 0 0 22px;
+}
+
+.variation {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.variation:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.variation.random {
+  font-style: italic;
+}
+
+.variation.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- Trainer: board + panel ---------- */
+
+.trainer-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.trainer-header p {
+  margin: 4px 0 16px;
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+.trainer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
 }
 
 /* chessground needs the board to have a fixed size. */
 .board {
-  width: min(90vw, 560px);
+  width: min(560px, 90vw, calc(100vh - 140px));
   aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+}
+
+.panel {
+  flex: 1;
+  min-width: 260px;
+  max-width: 420px;
+  background: var(--panel-bg);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.panel p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.status {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.detail {
+  color: var(--muted);
+  margin-top: 6px !important;
+}
+
+.feedback {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border-left: 4px solid;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.feedback p + p {
+  margin-top: 8px;
+}
+
+.feedback-title {
+  font-weight: 700;
+}
+
+.feedback-wrong {
+  border-color: var(--wrong);
+}
+
+.feedback-wrong .feedback-title {
+  color: var(--wrong);
+}
+
+.feedback-correct {
+  border-color: var(--accent);
+}
+
+.feedback-correct .feedback-title {
+  color: var(--accent);
+}
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.action {
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.action:hover {
+  filter: brightness(1.1);
+}
+
+#not-loaded {
+  color: var(--wrong);
+}
+
+/* ---------- Small screens: sidebar on top ---------- */
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .board {
+    width: min(560px, calc(100vw - 48px));
+  }
 }

@@ -1,5 +1,5 @@
-// Sets up the chessground board (the visual board you click and drag on)
-// and connects it to chess.js, which knows the rules of chess.
+// Sets up the chessground board (the visual board you click and drag on).
+// chess.js (which knows the rules) tells it which moves are legal.
 import { Chessground } from 'chessground';
 import 'chessground/assets/chessground.base.css';
 import 'chessground/assets/chessground.brown.css';
@@ -17,49 +17,37 @@ export function legalDests(chess) {
   return dests;
 }
 
-function turnColor(chess) {
-  return chess.turn() === 'w' ? 'white' : 'black';
-}
-
-// Creates a board that only allows legal moves.
-//   element:      the HTML element to draw the board in
-//   chess:        a chess.js game that tracks the position
-//   onMove(move): called after each legal move, with chess.js's move details
-export function createBoard(element, chess, { onMove = () => {} } = {}) {
-  const board = Chessground(element, {
+// Creates the board. Nothing can be moved until showPosition allows it.
+//   onUserMove(from, to): called when you move a piece (always a legal move)
+export function createBoard(element, { onUserMove }) {
+  return Chessground(element, {
     coordinates: true,
-    fen: chess.fen(),
-    turnColor: turnColor(chess),
     movable: {
       free: false, // only allow the moves we list in `dests`
-      color: turnColor(chess),
-      dests: legalDests(chess),
+      color: undefined,
+      dests: new Map(),
       showDests: true, // show dots on the squares a piece can move to
-      events: {
-        after: (from, to) => {
-          // Always promote to a queen for now (it practically never comes up in openings).
-          const move = chess.move({ from, to, promotion: 'q' });
-          syncBoard(board, chess, move);
-          onMove(move);
-        },
-      },
+      events: { after: onUserMove },
     },
     draggable: { showGhost: true },
     highlight: { lastMove: true, check: true },
   });
-  return board;
 }
 
-// Updates the board to match chess.js after a move.
+// Updates the board to match chess.js.
 // Setting the full position (FEN) takes care of special moves like castling
 // (the rook moves too), en passant (the captured pawn disappears) and promotion.
-export function syncBoard(board, chess, lastMove) {
-  const color = turnColor(chess);
+//   movableColor: 'white' or 'black' to let that side move, undefined to lock the board
+export function showPosition(board, chess, { lastMove, movableColor, orientation } = {}) {
   board.set({
     fen: chess.fen(),
-    turnColor: color,
+    turnColor: chess.turn() === 'w' ? 'white' : 'black',
     check: chess.inCheck(),
     lastMove: lastMove ? [lastMove.from, lastMove.to] : undefined,
-    movable: { color, dests: legalDests(chess) },
+    ...(orientation && { orientation }),
+    movable: {
+      color: movableColor,
+      dests: movableColor ? legalDests(chess) : new Map(),
+    },
   });
 }

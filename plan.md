@@ -20,7 +20,7 @@ Memorize first, then understand: every move comes with a short explanation of th
 ## Features
 
 ### First version
-1. **Opening menu:** a list of openings, grouped by the side you play (White or Black).
+1. **Opening panel** on the left: openings grouped by the side you play (White or Black). Clicking an opening opens a dropdown with its variations (plus "Random variation"). Openings without variations yet show as "coming soon". Clicking a variation resets the board on the right and starts practice.
 2. **Practice mode:** practice one opening, with either a random variation or one you choose.
 3. **Quiz mode:** pick several openings (or all of them) and play through them one after another. At the end you get a score: lines completed without mistakes, and total mistakes.
 4. **Explanations** for every move, shown when you get a move wrong. There is also an optional "show explanations as I go" toggle, for learning a new opening.
@@ -129,7 +129,9 @@ Chess Opening Practice/
 │   ├── openingTree.js     # merges variations into a tree
 │   ├── board.js           # sets up the chessground board
 │   ├── quiz.js            # quiz mode: order of openings, scoring
-│   ├── ui/                # menu, explanation panel, move list, results screen
+│   ├── ui/
+│   │   ├── sidebar.js     # the opening panel on the left
+│   │   └── panel.js       # the panel next to the board: status, feedback, buttons
 │   ├── openings/
 │   │   ├── index.js       # list of all openings
 │   │   ├── italian-game.js
@@ -141,18 +143,17 @@ Chess Opening Practice/
 
 ## Build steps
 
-We'll do these one at a time, and check each in the browser before moving on.
+We'll do these one at a time, and check each in the browser before moving on. ✅ = done.
 
-1. **Setup:** create the Vite project, install chess.js and chessground, and show a board on the page.
-2. **Legal moves only:** connect chess.js to the board so only legal moves can be made.
-3. **Opening data:** define the file format, write the Italian Game, and build the tree that merges its variations.
-4. **Data checker:** write `npm run check`.
-5. **Practice mode:** the computer plays book moves, your moves are checked, wrong moves are taken back, and you retry.
-6. **Explanations:** an explanation panel, a "Show move" button after 3 wrong tries, the "Line complete" screen, and a move list.
-7. **Menu:** list the openings, choose one, and choose a variation or random.
-8. **The rest of the starting openings:** write the other 7 openings and run the checker on each.
-9. **Quiz mode:** choose openings, play them in a row, and see the results screen.
-10. **Polish:** layout, colors, and making sure it works on a phone screen.
+1. ✅ **Setup:** create the Vite project, install chess.js and chessground, and show a board on the page.
+2. ✅ **Legal moves only:** connect chess.js to the board so only legal moves can be made.
+3. ✅ **Opening data:** define the file format, write the Italian Game, and build the tree that merges its variations.
+4. ✅ **Data checker:** write `npm run check`.
+5. ✅ **Opening panel + practice mode:** the panel on the left; the computer plays book moves, your moves are checked, wrong moves are taken back with a hint, and you retry. "Line complete" with a mistake count and a "Practice again" button.
+6. **Explanations, polished:** a "Show move" button after 3 wrong tries, a move list, and the "show explanations as I go" toggle.
+7. **The rest of the starting openings:** write the other 7 openings and run the checker on each.
+8. **Quiz mode:** choose openings, play them in a row, and see the results screen.
+9. **Polish:** layout, colors, and making sure it works on a phone screen.
 
 ## Notes
 
