@@ -553,3 +553,21 @@ button.move:hover {
     display: none;
   }
 }
+
+/* ---------- Settings (bottom of the openings list) ---------- */
+
+.settings {
+  margin-top: 12px;
+  padding-top: 4px;
+  border-top: 1px solid var(--hover);
+}
+
+.setting {
+  margin: 0 8px;
+  padding: 6px 2px;
+  color: var(--muted);
+}
+
+.setting:hover {
+  color: var(--text);
+}

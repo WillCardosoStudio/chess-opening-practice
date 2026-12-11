@@ -17,6 +17,7 @@ import { renderSidebar } from './ui/sidebar.js';
 import { renderPanel } from './ui/panel.js';
 import { renderMixedSetup } from './ui/mixedSetup.js';
 import { closeMenu, openMenu } from './ui/menu.js';
+import { isSoundOn, playMoveSound, setSoundOn } from './sound.js';
 
 document.getElementById('not-loaded')?.remove();
 
@@ -129,7 +130,9 @@ function startLearn(opening, variationName) {
 
 function goToStep(index) {
   if (!learn) return;
-  learn.index = Math.max(0, Math.min(index, learn.line.length));
+  const newIndex = Math.max(0, Math.min(index, learn.line.length));
+  if (newIndex === learn.index + 1) playMoveSound(learn.line[newIndex - 1].san);
+  learn.index = newIndex;
   showLearnStep();
 }
 
@@ -219,6 +222,7 @@ function nextQuizTurn() {
   quiz.timer = setTimeout(() => {
     const node = trainer.playOpponentMove();
     quiz.lastMove = chess.move(node.san);
+    playMoveSound(node.san);
     nextQuizTurn();
   }, OPPONENT_DELAY_MS);
 }
@@ -229,6 +233,7 @@ function handleUserMove(from, to) {
 
   const hadWrongTries = trainer.wrongTries > 0;
   const move = chess.move({ from, to, promotion: 'q' }); // always promote to a queen
+  playMoveSound(move.san);
   const label = moveLabel(chess.history().length - 1, move.san);
   const result = trainer.checkUserMove(move.san);
 
@@ -389,6 +394,15 @@ function showMixedResults() {
     actions,
   });
 }
+
+// ---------- Settings ----------
+
+const soundSetting = document.getElementById('sound-setting');
+soundSetting.checked = isSoundOn();
+soundSetting.addEventListener('change', () => {
+  setSoundOn(soundSetting.checked);
+  if (soundSetting.checked) playMoveSound('e4'); // a sample, so you hear what it sounds like
+});
 
 // ---------- Start ----------
 
