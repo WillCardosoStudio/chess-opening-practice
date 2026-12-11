@@ -216,20 +216,36 @@ button {
 
 .board {
   --board-size: min(100cqw, 100cqh);
+  --light-square: #f0d9b5;
+  --dark-square: #875632;
+  /* Pieces are drawn a little smaller than their square and slightly high, and
+     labels are sized to the corner that leaves free, so no piece ever touches a
+     label. These three belong together: if you change one, recheck the others. */
+  --piece-size: 86%;
+  --piece-top: 21%;
+  --label-size: 0.2; /* share of one square */
   width: var(--board-size);
   aspect-ratio: 1 / 1;
   flex-shrink: 0;
+}
+
+.board cg-board {
+  background: repeating-conic-gradient(var(--dark-square) 0 25%, var(--light-square) 0 50%) 0 0 / 25% 25%;
+}
+
+.board.cg-wrap piece {
+  background-size: var(--piece-size);
+  background-position: 50% var(--piece-top);
+  background-repeat: no-repeat;
 }
 
 /* Board numbers and letters: bold, and they grow with the board.
    Numbers sit in the top-left corner of their square, letters bottom-right.
    (".board.cg-wrap" is needed to win over chessground's own styles.) */
 .board.cg-wrap coords {
-  font-size: max(13px, calc(var(--board-size) * 0.025));
+  font-size: calc(var(--board-size) / 8 * var(--label-size));
   font-weight: 800;
-  line-height: 1;
   opacity: 1;
-  z-index: 3; /* above the pieces, so a piece never hides a label */
 }
 
 .board.cg-wrap coords.ranks {
@@ -246,12 +262,23 @@ button {
 
 .board.cg-wrap coords[class] coord {
   flex: 1 1 0;
-  color: #3b2410;
-  /* thin light outline keeps labels readable on top of black pieces */
-  text-shadow: 0 0 2px #f0d9b5, 1px 0 1px #f0d9b5, -1px 0 1px #f0d9b5, 0 1px 1px #f0d9b5, 0 -1px 1px #f0d9b5;
   box-sizing: border-box;
-  padding: 0.2em;
+  padding: calc(var(--board-size) / 8 * 0.035);
   transform: none;
+  /* trim the empty space above and below the character */
+  line-height: 0.72;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Each label has the colour of the other squares: light on dark, dark on light. */
+.board.orientation-white coords[class] coord:nth-child(odd),
+.board.orientation-black coords[class] coord:nth-child(even) {
+  color: var(--light-square);
+}
+
+.board.orientation-white coords[class] coord:nth-child(even),
+.board.orientation-black coords[class] coord:nth-child(odd) {
+  color: var(--dark-square);
 }
 
 /* The panel always has the same size: a fixed width and the full height of
@@ -408,6 +435,10 @@ button {
 
   .board {
     --board-size: 100cqw;
+    /* smaller pieces leave room for readable labels on small squares */
+    --piece-size: 82%;
+    --piece-top: 28%;
+    --label-size: 0.22;
   }
 
   .panel {
