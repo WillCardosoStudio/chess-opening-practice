@@ -25,15 +25,51 @@ button {
   color: inherit;
 }
 
-/* ---------- Page layout: sidebar on the left, trainer on the right ---------- */
+/* ---------- Page layout ----------
+   Computer (1100px and wider): three columns.
+     [ openings list | board, as big as fits | panel, fixed width ]
+   Tablet (800-1099px): the openings list becomes a slide-out menu (☰),
+     board and panel side by side.
+   Phone (under 800px): ☰ menu, full-width board, panel underneath.
+*/
 
 .layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  min-height: 100vh;
+  grid-template-columns: 270px minmax(0, 1fr) 380px;
+  grid-template-areas: 'sidebar main panel';
+  height: 100vh;
+  height: 100dvh; /* on phones, ignores the browser's address bar */
+}
+
+.topbar {
+  display: none; /* only on tablet and phone */
+  grid-area: topbar;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--sidebar-bg);
+}
+
+.topbar-title {
+  font-weight: 700;
+}
+
+.menu-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-button:hover {
+  background: var(--hover);
 }
 
 .sidebar {
+  grid-area: sidebar;
   background: var(--sidebar-bg);
   padding: 20px 12px;
   overflow-y: auto;
@@ -44,8 +80,17 @@ button {
   margin: 0 8px 20px;
 }
 
+.backdrop {
+  display: none;
+}
+
 .main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   padding: 20px 24px;
+  overflow: hidden; /* the board's a-h labels stick out 2px; don't let them make the page scroll */
 }
 
 /* ---------- Opening list ---------- */
@@ -155,27 +200,30 @@ button {
   min-height: 1.2em;
 }
 
-.trainer {
+/* The board fills the space left under the title: as wide as the column,
+   or as tall as the space, whichever is smaller (cqw/cqh = % of this area). */
+.board-area {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 24px;
+  justify-content: center;
+  align-items: flex-start; /* don't stretch the board taller than it is wide */
 }
 
-/* chessground needs the board to have a fixed size. */
 .board {
-  width: min(560px, 90vw, calc(100vh - 140px));
+  width: min(100cqw, 100cqh);
   aspect-ratio: 1 / 1;
   flex-shrink: 0;
 }
 
+/* The panel always has the same size: a fixed width and the full height of
+   the screen. If its content is too long, it scrolls inside. */
 .panel {
-  flex: 1;
-  min-width: 260px;
-  max-width: 420px;
+  grid-area: panel;
   background: var(--panel-bg);
-  border-radius: 8px;
-  padding: 18px 20px;
+  padding: 22px 22px;
+  overflow-y: auto;
 }
 
 .panel p {
@@ -250,14 +298,84 @@ button {
   color: var(--wrong);
 }
 
-/* ---------- Small screens: sidebar on top ---------- */
+/* ---------- Tablet and phone: openings list becomes a slide-out menu ---------- */
 
-@media (max-width: 800px) {
+@media (max-width: 1099px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      'topbar topbar'
+      'main panel';
   }
+
+  .topbar {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(300px, 85vw);
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .menu-open .sidebar {
+    transform: none;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .menu-open .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------- Phone: everything in one column, the page scrolls ---------- */
+
+@media (max-width: 799px) {
+  .layout {
+    display: block;
+    height: auto;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  .main {
+    padding: 12px 12px 0;
+  }
+
+  .trainer-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .trainer-header p {
+    margin: 2px 0 10px;
+    font-size: 0.9rem;
+  }
+
+  .board-area {
+    container-type: inline-size; /* size from the width only */
+  }
+
   .board {
-    width: min(560px, calc(100vw - 48px));
+    width: 100cqw;
+  }
+
+  .panel {
+    margin: 12px;
+    border-radius: 8px;
+    padding: 16px;
+    overflow: visible;
   }
 }
 
@@ -422,4 +540,11 @@ button.move:hover {
 
 .check .badge {
   margin-left: auto;
+}
+
+/* Buttons only needed when the openings list is hidden behind the ☰ menu. */
+@media (min-width: 1100px) {
+  .phone-only {
+    display: none;
+  }
 }

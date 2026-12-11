@@ -27,6 +27,10 @@ Memorize first, then understand: every move comes with a short explanation of th
 3. **Mixed quiz:** pick several openings (or all of them) and quiz them one after another. At the end you get a score: lines completed without mistakes, and total mistakes.
 4. **Explanations** for every move: shown in Learn mode, and when you get a move wrong in Quiz mode.
 5. **Move list** next to the board.
+6. **Layout that fits any screen:**
+   - Computer: openings list on the left, the board as big as fits in the middle, and a fixed-size panel on the right.
+   - Tablet: the openings list becomes a slide-out ☰ menu; board and panel side by side.
+   - Phone: ☰ menu, full-width board, panel underneath. Moves can be played by tapping.
 
 ### Later
 - Practice any opening from **either side**, e.g. playing the Italian as Black. The data format already supports this.
@@ -35,7 +39,6 @@ Memorize first, then understand: every move comes with a short explanation of th
 - **More openings and deeper lines.**
 - **Importing lines from PGN files.**
 - Sounds, board themes, and keyboard shortcuts.
-- **Publishing it online for free**, e.g. on GitHub Pages.
 
 ## Starting openings
 
@@ -155,7 +158,18 @@ We'll do these one at a time, and check each in the browser before moving on. �
 6. ✅ **Learn mode:** the Learn | Quiz switch, stepping through a variation with explanations, and a move list in both modes.
 7. ✅ **The rest of the starting openings:** write the other 7 openings and run the checker on each.
 8. ✅ **Mixed quiz:** choose openings, quiz them in a row, and see the results screen (with "Retry lines with mistakes").
-9. **Polish:** layout, colors, and making sure it works on a phone screen.
+9. ✅ **Layout for every screen:** a bigger board, a fixed-size panel on the right, a ☰ menu on tablets and phones.
+10. **Publish the website.**
+11. **Make it an installable app (PWA).**
+12. **(Optional) App Store / Google Play with Capacitor.**
+
+## Website and phone app
+
+The same code can become all three of these, one after another:
+
+1. **Website:** publish it for free (e.g. GitHub Pages or Netlify), so it works from any browser without running the server.
+2. **Installable app (PWA):** add an app icon, a manifest and offline support. On a phone you can then "Add to Home Screen" and it opens full screen like a normal app, even without internet. Free, and no app store needed.
+3. **App Store / Google Play (optional):** wrap the same website in a native app shell with [Capacitor](https://capacitorjs.com). This needs Xcode (for iPhone), an Apple developer account ($99/year) and/or a Google Play account ($25 once).
 
 ## Checking the openings
 

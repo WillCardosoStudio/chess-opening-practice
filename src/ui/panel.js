@@ -13,7 +13,8 @@ function el(tag, className, text) {
 // feedback: { kind: 'wrong' | 'correct' | 'info', title, paragraphs: [text, ...] } (optional)
 // moves:    { list: ['e4', 'e5', ...], current: index of the highlighted move or -1,
 //             onSelect(index) (optional: makes the moves clickable) } (optional)
-// actions:  [{ label, onClick, disabled }] buttons (optional)
+// actions:  [{ label, onClick, disabled, phoneOnly }] buttons (optional)
+//           phoneOnly: only shown when the openings list is hidden behind ☰
 //
 // Order on screen: status, buttons, detail, feedback, move list.
 export function renderPanel(container, { status, detail, feedback, moves, actions = [] }) {
@@ -28,6 +29,7 @@ export function renderPanel(container, { status, detail, feedback, moves, action
       const button = el('button', 'action', action.label);
       button.type = 'button';
       button.disabled = Boolean(action.disabled);
+      if (action.phoneOnly) button.classList.add('phone-only'); // hidden on a computer
       button.addEventListener('click', action.onClick);
       row.append(button);
     }

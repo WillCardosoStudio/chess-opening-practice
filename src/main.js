@@ -16,6 +16,7 @@ import { buildMixedRun, shuffle } from './mixedQuiz.js';
 import { renderSidebar } from './ui/sidebar.js';
 import { renderPanel } from './ui/panel.js';
 import { renderMixedSetup } from './ui/mixedSetup.js';
+import { closeMenu, openMenu } from './ui/menu.js';
 
 document.getElementById('not-loaded')?.remove();
 
@@ -87,6 +88,7 @@ for (const button of modeButtons) {
 
 function start(opening, variationName) {
   stopEverything();
+  closeMenu();
   current = { opening, variationName };
   sidebar.setActive(opening.id, variationName);
   titleEl.textContent = opening.name;
@@ -105,9 +107,10 @@ function showWelcome() {
   subtitleEl.textContent = '';
   showPosition(board, new Chess());
   renderPanel(panelEl, {
-    status: 'Pick an opening on the left',
+    status: 'Pick an opening',
+    actions: [{ label: 'Choose an opening', onClick: openMenu, phoneOnly: true }],
     detail:
-      'Open an opening and click a variation. In Learn mode you step through the moves with ' +
+      'Open an opening in the list (the ☰ menu on a phone) and click a variation. In Learn mode you step through the moves with ' +
       'explanations. In Quiz mode you play the moves yourself and get corrected. ' +
       'Mixed quiz tests you on several openings in a row.',
   });
@@ -288,6 +291,7 @@ function loadMixedSettings() {
 
 function showMixedSetup() {
   stopEverything();
+  closeMenu();
   mixedButton.classList.add('active');
   titleEl.textContent = 'Mixed quiz';
   subtitleEl.textContent = 'Several openings in a row';

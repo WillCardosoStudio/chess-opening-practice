@@ -2,13 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1d1b19" />
     <title>Chess Opening Practice</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♞</text></svg>" />
   </head>
   <body>
-    <div class="layout">
-      <aside class="sidebar">
+    <div class="layout" id="layout">
+      <!-- Only shown on tablets and phones -->
+      <header class="topbar">
+        <button type="button" class="menu-button" id="menu-button" aria-label="Openings menu" aria-expanded="false">☰</button>
+        <span class="topbar-title">Chess Opening Practice</span>
+      </header>
+
+      <aside class="sidebar" id="sidebar">
         <h1>Chess Opening Practice</h1>
         <div class="mode-toggle" role="group" aria-label="Mode">
           <button type="button" data-mode="learn">Learn</button>
@@ -17,15 +24,16 @@
         <button type="button" id="mixed-quiz-button" class="mixed-button">Mixed quiz</button>
         <nav id="opening-list"></nav>
       </aside>
+      <!-- Darkens the page behind the slide-out menu; click it to close the menu -->
+      <div class="backdrop" id="backdrop"></div>
 
       <main class="main">
         <header class="trainer-header">
           <h2 id="title"></h2>
           <p id="subtitle"></p>
         </header>
-        <div class="trainer">
+        <div class="board-area">
           <div id="board" class="board"></div>
-          <section id="panel" class="panel"></section>
         </div>
         <!-- Removed by main.js once the app starts. If you can see it, the app didn't load. -->
         <p id="not-loaded">
@@ -33,6 +41,8 @@
           <code>npm run dev</code> and go to <strong>http://localhost:5173</strong>.
         </p>
       </main>
+
+      <section id="panel" class="panel"></section>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
