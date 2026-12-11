@@ -159,7 +159,7 @@ We'll do these one at a time, and check each in the browser before moving on. �
 7. ✅ **The rest of the starting openings:** write the other 7 openings and run the checker on each.
 8. ✅ **Mixed quiz:** choose openings, quiz them in a row, and see the results screen (with "Retry lines with mistakes").
 9. ✅ **Layout for every screen:** a bigger board, a fixed-size panel on the right, a ☰ menu on tablets and phones.
-10. **Publish the website.**
+10. ✅ **Publish the website:** live at https://willcardosostudio.github.io/chess-opening-practice/ and republished automatically on every push to `main`.
 11. **Make it an installable app (PWA).**
 12. **(Optional) App Store / Google Play with Capacitor.**
 
