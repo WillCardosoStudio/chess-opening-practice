@@ -39,6 +39,9 @@ button {
   grid-template-areas: 'sidebar main panel';
   height: 100vh;
   height: 100dvh; /* on phones, ignores the browser's address bar */
+  /* When installed as an app, keep clear of the iPhone notch and home bar. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
 }
 
 .topbar {
@@ -320,6 +323,8 @@ button {
     z-index: 20;
     transform: translateX(-100%);
     transition: transform 0.2s ease;
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
   }
 
   .menu-open .sidebar {

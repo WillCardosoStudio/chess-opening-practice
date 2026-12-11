@@ -160,8 +160,8 @@ We'll do these one at a time, and check each in the browser before moving on. �
 8. ✅ **Mixed quiz:** choose openings, quiz them in a row, and see the results screen (with "Retry lines with mistakes").
 9. ✅ **Layout for every screen:** a bigger board, a fixed-size panel on the right, a ☰ menu on tablets and phones.
 10. ✅ **Publish the website:** live at https://willcardosostudio.github.io/chess-opening-practice/ and republished automatically on every push to `main`.
-11. **Make it an installable app (PWA).**
-12. **(Optional) App Store / Google Play with Capacitor.**
+11. ✅ **Installable app (PWA):** app icon, opens full screen, works offline, updates itself. No App Store needed.
+12. **(Optional, not planned) App Store / Google Play with Capacitor:** skipped for now, since it costs $99/year for Apple and the installable app covers personal use.
 
 ## Website and phone app
 
