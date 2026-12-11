@@ -571,24 +571,3 @@ button.move:hover {
 .setting:hover {
   color: var(--text);
 }
-
-.setting-select {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.setting-select select {
-  background: var(--panel-bg);
-  color: var(--text);
-  border: 1px solid var(--hover);
-  border-radius: 6px;
-  padding: 4px 6px;
-  font: inherit;
-  font-size: 0.9rem;
-}
-
-.setting-select select:disabled {
-  opacity: 0.5;
-}
