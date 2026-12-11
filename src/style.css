@@ -1,0 +1,27 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #262421;
+  color: #e8e6e3;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 16px;
+}
+
+/* chessground needs the board to have a fixed size. */
+.board {
+  width: min(90vw, 560px);
+  aspect-ratio: 1 / 1;
+}
