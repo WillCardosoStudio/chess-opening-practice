@@ -3,6 +3,8 @@ import './style.css';
 import { Chess } from 'chess.js';
 import { createBoard } from './board.js';
 
+document.getElementById('not-loaded')?.remove();
+
 const chess = new Chess();
 
 createBoard(document.getElementById('board'), chess, {
