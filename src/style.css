@@ -353,3 +353,73 @@ button.move:hover {
   background: var(--accent);
   color: #fff;
 }
+
+/* ---------- Mixed quiz ---------- */
+
+.mixed-button {
+  display: block;
+  width: calc(100% - 16px);
+  margin: 8px 8px 0;
+  padding: 8px 10px;
+  background: none;
+  border: 1px solid var(--hover);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mixed-button:hover {
+  background: var(--hover);
+}
+
+.mixed-button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.quick-select {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.chip {
+  background: var(--hover);
+  border: none;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  filter: brightness(1.2);
+}
+
+.setup-group-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 16px 0 4px !important;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.check input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.check .badge {
+  margin-left: auto;
+}

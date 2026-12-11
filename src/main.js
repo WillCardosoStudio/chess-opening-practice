@@ -1,18 +1,21 @@
 // Starts the app and connects the pieces: the opening panel on the left,
 // the board, and the panel next to the board.
 //
-// Two modes:
-//   Learn: step through a variation move by move, with explanations.
-//   Quiz:  the computer plays the opponent's moves and you have to find yours
-//          (the practice logic lives in trainer.js).
+// Modes:
+//   Learn:      step through a variation move by move, with explanations.
+//   Quiz:       the computer plays the opponent's moves and you have to find
+//               yours (the practice logic lives in trainer.js).
+//   Mixed quiz: quiz several openings one after another, with results at the end.
 import './style.css';
 import { Chess } from 'chess.js';
 import { createBoard, showPosition } from './board.js';
 import { openings } from './openings/index.js';
 import { buildTree, moveLabel } from './openingTree.js';
 import { Trainer, variationLine } from './trainer.js';
+import { buildMixedRun, shuffle } from './mixedQuiz.js';
 import { renderSidebar } from './ui/sidebar.js';
 import { renderPanel } from './ui/panel.js';
+import { renderMixedSetup } from './ui/mixedSetup.js';
 
 document.getElementById('not-loaded')?.remove();
 
@@ -23,6 +26,7 @@ const subtitleEl = document.getElementById('subtitle');
 const panelEl = document.getElementById('panel');
 const openingListEl = document.getElementById('opening-list');
 const modeButtons = document.querySelectorAll('.mode-toggle button');
+const mixedButton = document.getElementById('mixed-quiz-button');
 
 const board = createBoard(document.getElementById('board'), { onUserMove: handleUserMove });
 const sidebar = renderSidebar(openingListEl, openings, (opening, variationName) =>
@@ -30,20 +34,43 @@ const sidebar = renderSidebar(openingListEl, openings, (opening, variationName) 
 );
 
 const capitalize = (text) => text[0].toUpperCase() + text.slice(1);
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+// Stops whatever is running (a quiz waiting to play the opponent's move, etc.).
+function stopEverything() {
+  clearTimeout(quiz?.timer);
+  quiz = null;
+  learn = null;
+  mixed = null;
+  current = null;
+  mixedButton.classList.remove('active');
+  sidebar.setActive(null, null);
+}
 
 // ---------- Mode switch ----------
 
 let mode = localStorage.getItem('mode') === 'quiz' ? 'quiz' : 'learn';
 let current = null; // { opening, variationName } being shown; variationName is null for random
 
-function setMode(newMode) {
-  mode = newMode;
-  localStorage.setItem('mode', mode);
+function showModeButtons() {
   for (const button of modeButtons) {
     button.classList.toggle('active', button.dataset.mode === mode);
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
   openingListEl.classList.toggle('learn-mode', mode === 'learn');
+}
+
+function setMode(newMode) {
+  mode = newMode;
+  localStorage.setItem('mode', mode);
+  showModeButtons();
+
+  // Switching to Learn during a Mixed quiz: learn the current line instead.
+  if (mixed && mode === 'learn') {
+    const item = mixed.items[mixed.index];
+    start(item.opening, item.variationName);
+    return;
+  }
 
   // Restart what's on screen in the new mode. "Random" doesn't exist in
   // Learn mode, so learn the variation the quiz picked instead.
@@ -59,14 +86,18 @@ for (const button of modeButtons) {
 }
 
 function start(opening, variationName) {
-  clearTimeout(quiz?.timer);
-  quiz = null;
-  learn = null;
+  stopEverything();
   current = { opening, variationName };
   sidebar.setActive(opening.id, variationName);
   titleEl.textContent = opening.name;
-  if (mode === 'learn') startLearn(opening, variationName);
-  else startQuiz(opening, variationName);
+  if (mode === 'learn') {
+    startLearn(opening, variationName);
+  } else {
+    // For a random variation, don't say which one until the end.
+    const name = variationName ?? 'Random variation';
+    subtitleEl.textContent = `${name} · Quiz · You play ${capitalize(opening.side)}`;
+    startQuiz(opening, variationName);
+  }
 }
 
 function showWelcome() {
@@ -77,7 +108,8 @@ function showWelcome() {
     status: 'Pick an opening on the left',
     detail:
       'Open an opening and click a variation. In Learn mode you step through the moves with ' +
-      'explanations. In Quiz mode you play the moves yourself and get corrected.',
+      'explanations. In Quiz mode you play the moves yourself and get corrected. ' +
+      'Mixed quiz tests you on several openings in a row.',
   });
 }
 
@@ -118,6 +150,8 @@ function showLearnStep() {
       title: `${moveLabel(node.ply - 1, node.san)}  ·  ${yours ? 'your move' : 'opponent'}`,
       paragraphs,
     };
+  } else if (opening.description) {
+    feedback = { kind: 'info', title: `About the ${opening.name}`, paragraphs: [opening.description] };
   }
 
   const atEnd = index === line.length;
@@ -143,10 +177,11 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft') goToStep(learn.index - 1);
 });
 
-// ---------- Quiz mode ----------
+// ---------- Quiz (used by both Quiz mode and Mixed quiz) ----------
 
-let quiz = null; // { trainer, chess, lastMove, feedback, timer, random }
+let quiz = null; // { trainer, chess, lastMove, feedback, timer }
 
+// variationName null = pick one at random
 function startQuiz(opening, variationName) {
   const names = opening.variations.map((v) => v.name);
   const chosen = variationName ?? names[Math.floor(Math.random() * names.length)];
@@ -156,10 +191,7 @@ function startQuiz(opening, variationName) {
     lastMove: null,
     feedback: null,
     timer: null,
-    random: variationName === null,
   };
-  // For a random variation, don't say which one until the end.
-  subtitleEl.textContent = `${variationName ?? 'Random variation'} · Quiz · You play ${capitalize(opening.side)}`;
   showPosition(board, quiz.chess, { orientation: opening.side });
   nextQuizTurn();
 }
@@ -217,12 +249,16 @@ function handleUserMove(from, to) {
 function finishQuiz() {
   const { trainer, chess, lastMove, feedback } = quiz;
   showPosition(board, chess, { lastMove });
-  subtitleEl.textContent = `${trainer.variationName} · Quiz · You play ${capitalize(trainer.userColor)}`;
   const m = trainer.mistakes;
+  const detail = m === 0 ? 'No mistakes. Well done!' : `${plural(m, 'mistake')}.`;
+
+  if (mixed) return finishMixedLine(detail);
+
+  subtitleEl.textContent = `${trainer.variationName} · Quiz · You play ${capitalize(trainer.userColor)}`;
   const { opening, variationName } = current;
   renderPanel(panelEl, {
     status: 'Line complete!',
-    detail: m === 0 ? 'No mistakes. Well done!' : `${m} mistake${m === 1 ? '' : 's'}.`,
+    detail,
     feedback,
     moves: quizMoves(),
     actions: [
@@ -238,7 +274,119 @@ function finishQuiz() {
   });
 }
 
+// ---------- Mixed quiz ----------
+
+let mixed = null; // { items: [{ opening, variationName, mistakes }], index }
+
+function loadMixedSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('mixedSettings'));
+    if (saved?.selectedIds && saved?.lines) return saved;
+  } catch {}
+  return { selectedIds: openings.map((o) => o.id), lines: 'one' };
+}
+
+function showMixedSetup() {
+  stopEverything();
+  mixedButton.classList.add('active');
+  titleEl.textContent = 'Mixed quiz';
+  subtitleEl.textContent = 'Several openings in a row';
+  showPosition(board, new Chess(), { orientation: 'white' });
+  renderMixedSetup(panelEl, openings, loadMixedSettings(), (settings) => {
+    localStorage.setItem('mixedSettings', JSON.stringify(settings));
+    const chosen = openings.filter((o) => settings.selectedIds.includes(o.id));
+    startMixed(buildMixedRun(chosen, settings.lines));
+  });
+}
+
+mixedButton.addEventListener('click', showMixedSetup);
+
+function startMixed(items) {
+  stopEverything();
+  mixedButton.classList.add('active');
+  // The Mixed quiz is always a quiz; show the switch as Quiz without restarting anything.
+  mode = 'quiz';
+  showModeButtons();
+  mixed = { items, index: 0 };
+  playMixedItem();
+}
+
+function mixedSubtitle(item, showVariation) {
+  const { items, index } = mixed;
+  const parts = [`Mixed quiz ${index + 1} of ${items.length}`];
+  if (showVariation) parts.push(item.variationName);
+  parts.push(`You play ${capitalize(item.opening.side)}`);
+  return parts.join(' · ');
+}
+
+function playMixedItem() {
+  clearTimeout(quiz?.timer);
+  const item = mixed.items[mixed.index];
+  titleEl.textContent = item.opening.name;
+  // The opening is shown (you need it to know what to play), the variation isn't.
+  subtitleEl.textContent = mixedSubtitle(item, false);
+  startQuiz(item.opening, item.variationName);
+}
+
+function finishMixedLine(detail) {
+  const item = mixed.items[mixed.index];
+  item.mistakes = quiz.trainer.mistakes;
+  subtitleEl.textContent = mixedSubtitle(item, true);
+  const last = mixed.index === mixed.items.length - 1;
+  renderPanel(panelEl, {
+    status: 'Line complete!',
+    detail,
+    feedback: quiz.feedback,
+    moves: quizMoves(),
+    actions: [
+      last
+        ? { label: 'See results', onClick: showMixedResults }
+        : {
+            label: 'Next opening →',
+            onClick: () => {
+              mixed.index++;
+              playMixedItem();
+            },
+          },
+    ],
+  });
+}
+
+function showMixedResults() {
+  const { items } = mixed;
+  const perfect = items.filter((item) => item.mistakes === 0).length;
+  const total = items.reduce((sum, item) => sum + item.mistakes, 0);
+  const missed = items.filter((item) => item.mistakes > 0);
+
+  titleEl.textContent = 'Mixed quiz results';
+  subtitleEl.textContent = '';
+  const actions = [];
+  if (missed.length) {
+    actions.push({
+      label: `Retry ${plural(missed.length, 'line')} with mistakes`,
+      onClick: () =>
+        startMixed(shuffle(missed.map((item) => ({ ...item, mistakes: null })))),
+    });
+  }
+  actions.push({ label: 'New mixed quiz', onClick: showMixedSetup });
+
+  renderPanel(panelEl, {
+    status: perfect === items.length ? 'Perfect score!' : `${perfect} of ${items.length} lines without mistakes`,
+    detail: `${plural(total, 'mistake')} in total.`,
+    feedback: {
+      kind: 'info',
+      title: 'Your lines',
+      paragraphs: items.map(
+        (item) =>
+          `${item.mistakes === 0 ? '✓' : '✗'}  ${item.opening.name}: ${item.variationName}` +
+          (item.mistakes ? ` (${plural(item.mistakes, 'mistake')})` : '')
+      ),
+    },
+    actions,
+  });
+}
+
 // ---------- Start ----------
 
-setMode(mode);
+showModeButtons();
 showWelcome();

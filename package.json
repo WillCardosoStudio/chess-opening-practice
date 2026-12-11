@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "node scripts/check-openings.js"
+    "check": "node scripts/check-openings.js",
+    "verify": "node scripts/verify-openings.js"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

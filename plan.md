@@ -154,8 +154,13 @@ We'll do these one at a time, and check each in the browser before moving on. �
 5. ✅ **Opening panel + practice mode:** the panel on the left; the computer plays book moves, your moves are checked, wrong moves are taken back with a hint, and you retry. "Line complete" with a mistake count and a "Practice again" button.
 6. ✅ **Learn mode:** the Learn | Quiz switch, stepping through a variation with explanations, and a move list in both modes.
 7. ✅ **The rest of the starting openings:** write the other 7 openings and run the checker on each.
-8. **Mixed quiz:** choose openings, quiz them in a row, and see the results screen.
+8. ✅ **Mixed quiz:** choose openings, quiz them in a row, and see the results screen (with "Retry lines with mistakes").
 9. **Polish:** layout, colors, and making sure it works on a phone screen.
+
+## Checking the openings
+
+- `npm run check`: offline. Checks the opening files for illegal moves, missing explanations and conflicts between variations. Run it after every change.
+- `npm run verify`: online. Compares every move against the Lichess masters database (how often strong players chose it) and checks the engine evaluation at the end of each line. It verifies the **moves**, not the **explanations**: those still need a human read.
 
 ## Notes
 
