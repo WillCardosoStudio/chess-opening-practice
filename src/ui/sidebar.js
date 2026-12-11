@@ -37,6 +37,13 @@ export function renderSidebar(container, openings, onSelect) {
       }
 
       const details = el('details', 'opening');
+      // Only one opening open at a time: opening this one closes the others.
+      details.addEventListener('toggle', () => {
+        if (!details.open) return;
+        for (const other of container.querySelectorAll('details.opening[open]')) {
+          if (other !== details) other.open = false;
+        }
+      });
       const summary = el('summary');
       summary.append(el('span', 'opening-name', opening.name), el('span', 'badge', String(variations.length)));
       details.append(summary);
