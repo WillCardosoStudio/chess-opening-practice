@@ -28,7 +28,7 @@ Opening `index.html` directly (file://) does not work; it must go through Vite.
 
 1. Make the change.
 2. `npm run check` (if openings changed) and `npm run test:browser` (if app code changed). For visual changes, also take screenshots with puppeteer-core (see `scripts/browser-test.js` for how it drives Chrome) and look at them.
-3. Commit (end the message with the Co-Authored-By line), then `git push`.
+3. Commit (no Claude attribution or Co-Authored-By line), then `git push`.
 4. Watch the deploy: `gh run watch $(gh run list --limit 1 --json databaseId --jq '.[0].databaseId') --exit-status`.
 5. Tell the user it's live. Installed phone apps update themselves the next time they're opened with internet (sometimes needs a full close and reopen).
 
