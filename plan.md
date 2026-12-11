@@ -2,75 +2,76 @@
 
 ## Goal
 
-A website for memorizing chess openings. You pick an opening, the computer plays the book moves for the other side, and you have to answer with the correct book moves. If you play a wrong move, the board takes it back, explains why the book move is better, and you try again.
+A website (and installable phone app) for memorizing chess openings. You pick an opening, the computer plays the book moves for the other side, and you have to answer with the correct book moves. If you play a wrong move, the board takes it back, explains why the book move is better, and you try again.
 
 Memorize first, then understand: every move comes with a short explanation of the idea behind it.
 
+- **Live:** https://willcardosostudio.github.io/chess-opening-practice/
+- **Status:** the planned app is complete (see "Build history" below). New work is small features and more openings.
+
 ## How it works
 
-- **The opponent always plays book moves.** If an opening has several variations, the opponent picks one of them at random (or you can choose one), so you have to know all of them.
-- **Only legal moves are allowed.** The board won't let you make an illegal move, and it shows you where a selected piece can go.
-- **Wrong (but legal) move:** the piece goes back to where it was and you see:
-  - a specific explanation of why your move is worse, if one has been written for it
-  - otherwise, the general reason the book move is played
-  - Then you retry.
-- **End of a line:** you see a "Line complete" message with how many mistakes you made, and you can practice the same line again, try another variation, or go back to the menu.
+- **Learn mode:** step through a variation with Previous / Next (or the ← → keys). Every move shows its explanation, and your moves also list common mistakes to avoid. The move list is clickable.
+- **Quiz mode:** the opponent always plays book moves; if an opening has several variations you can pick one, or let it choose at random (the variation is only revealed at the end).
+  - **Only legal moves are allowed**, with dots showing where a piece can go.
+  - **Wrong (but legal) move:** the piece goes back and you see a specific explanation for that mistake if one is written, plus a hint (the idea behind the book move). Then you retry. Once you find it, the right move is explained.
+  - **End of a line:** "Line complete" with your mistake count, and buttons to practice again or learn the line.
+- **Mixed quiz:** choose openings (All / White / Black / any), one random variation each or every variation. They come in a random order; you're told the opening but not the variation. At the end: which lines were perfect, total mistakes, and "Retry lines with mistakes".
 - **No game playing.** Practice stops at the end of the book line.
 
-## Features
+## Current features
 
-### First version
-1. **Opening panel** on the left: openings grouped by the side you play (White or Black). Clicking an opening opens a dropdown with its variations (plus "Random variation"). Openings without variations yet show as "coming soon". Clicking a variation resets the board on the right and starts practice.
-2. **Learn | Quiz switch** at the top of the left panel (remembered between visits):
-   - **Learn mode:** step through a variation with Previous / Next (or the arrow keys). Every move shows its explanation, and your moves also show common mistakes to avoid. The move list is clickable to jump around.
-   - **Quiz mode:** the computer plays the opponent's book moves and you have to find yours (see "How it works" above). Works with one variation or "Random variation".
-3. **Mixed quiz:** pick several openings (or all of them) and quiz them one after another. At the end you get a score: lines completed without mistakes, and total mistakes.
-4. **Explanations** for every move: shown in Learn mode, and when you get a move wrong in Quiz mode.
-5. **Move list** next to the board.
-6. **Layout that fits any screen:**
-   - Computer: openings list on the left, the board as big as fits in the middle, and a fixed-size panel on the right.
+1. **Openings list** on the left, grouped by the side you play. Clicking an opening opens its variations; only one opening is open at a time. Openings without variations show as "coming soon".
+2. **Learn | Quiz switch** and a **Mixed quiz** button at the top of the list (the mode is remembered).
+3. **Panel on the right:** status, buttons (always above the explanation so they don't move), explanations, and the move list.
+4. **Move sounds:** a synthesized wooden knock for every move; captures play one higher, crisper knock. Works offline.
+5. **Settings** at the bottom of the openings list: "Move sounds" on/off (remembered).
+6. **Layout for every screen:**
+   - Computer: openings list | board as big as fits | fixed-size panel.
    - Tablet: the openings list becomes a slide-out ☰ menu; board and panel side by side.
    - Phone: ☰ menu, full-width board, panel underneath. Moves can be played by tapping.
+7. **Installable app (PWA):** "Add to Home Screen" gives a knight app icon that opens full screen, works offline and updates itself. Free, no App Store.
 
-### Later
-- Practice any opening from **either side**, e.g. playing the Italian as Black. The data format already supports this.
-- **Progress tracking** saved in the browser: which lines you know well and which you keep getting wrong.
-- **Spaced repetition:** the quiz gives you weak lines more often.
-- **More openings and deeper lines.**
-- **Importing lines from PGN files.**
-- Sounds, board themes, and keyboard shortcuts.
+## Openings included
 
-## Starting openings
-
-The most common openings that are simple to learn, each with 2 or 3 main variations about 6 to 10 moves deep.
+8 openings, 23 variations, each about 7 to 10 moves deep. All moves are checked against the Lichess masters database (`npm run verify`).
 
 **You play White**
-- Italian Game (Giuoco Piano, Two Knights Defense)
-- Ruy Lopez (Morphy Defense / Closed, Berlin Defense)
-- Queen's Gambit (Declined, Accepted, Slav)
-- London System
+- Italian Game: Giuoco Piano (Pianissimo), Two Knights Defense
+- Ruy Lopez: Closed (Morphy Defense), Open Variation, Berlin Defense
+- Queen's Gambit: Declined (Tartakower), Accepted, Slav Defense
+- London System: against ...d5/...e6, against ...d5/...c5, against the King's Indian setup
 
 **You play Black**
-- Sicilian Defense (Open Sicilian main line, Alapin)
-- French Defense (Advance, Exchange, Classical)
-- Caro-Kann Defense (Advance, Classical)
-- Queen's Gambit Declined (against 1.d4)
+- Sicilian Defense: Najdorf English Attack (6.Be3), Najdorf Classical (6.Be2), Alapin (2.c3)
+- French Defense: Advance, Exchange, Classical Steinitz
+- Caro-Kann Defense: Advance, Classical, Exchange
+- Queen's Gambit Declined: Tartakower, Exchange, Catalan
+
+## Ideas for later
+
+- **Progress tracking** saved on the device: which lines you know well and which you keep missing, shown in the openings list (e.g. a ✓ on mastered lines).
+- **Spaced repetition:** the Mixed quiz gives you weak lines more often.
+- **More openings and deeper lines.**
+- Practice any opening from **either side** (e.g. the Italian as Black). The data already has explanations for both sides.
+- Importing lines from PGN files.
+- Board themes, more keyboard shortcuts.
 
 ## Tech choices
 
 | What | Choice | Why |
 |---|---|---|
 | Language | Plain HTML, CSS and JavaScript | No framework to learn. It runs in any browser. |
-| Dev server | [Vite](https://vitejs.dev) | Reloads the page instantly when files change, and builds a version ready to publish. |
-| Chess rules | [chess.js](https://github.com/jhlywa/chess.js) | Handles legal moves, check, castling, en passant, etc., so we don't write any rules ourselves. |
-| Board | [chessground](https://github.com/lichess-org/chessground) | The board Lichess uses: drag and drop, legal move dots, animations. |
+| Dev server / build | [Vite](https://vitejs.dev) | Reloads the page instantly when files change, and builds the version that gets published. |
+| Chess rules | [chess.js](https://github.com/jhlywa/chess.js) | Legal moves, check, castling, en passant, etc. |
+| Board | [chessground](https://github.com/lichess-org/chessground) | The board Lichess uses: drag and drop, tap to move, legal move dots, animations. |
+| Installable app | [vite-plugin-pwa](https://vite-pwa-org.netlify.app) | Generates the app manifest and the offline service worker. |
+| Hosting | GitHub Pages + GitHub Actions | Free; every push to `main` is checked, built and published automatically. |
 | Data | One JavaScript file per opening | Adding an opening means adding one file. No code changes. |
-
-Requires [Node.js](https://nodejs.org) to be installed (for Vite and the libraries).
 
 ## Making it easy to expand
 
-**The rule: the app code knows nothing about specific openings.** All opening knowledge lives in data files in `src/openings/`. To add an opening, you create a new file there and add one line to `src/openings/index.js`.
+**The rule: the app code knows nothing about specific openings.** All opening knowledge lives in data files in `src/openings/`. To add an opening, create a new file there (copy an existing one), add it to `src/openings/index.js`, and run `npm run check`.
 
 ### Opening file format
 
@@ -81,7 +82,7 @@ Each variation is written as a plain list of moves from the start. Variations th
 export default {
   id: "italian-game",
   name: "Italian Game",
-  side: "white",                 // the side you play by default
+  side: "white",                 // the side you play
   description: "Develop quickly and aim the bishop at Black's weak f7 square.",
   variations: [
     {
@@ -94,89 +95,81 @@ export default {
             "Qh5": "Bringing the queen out early lets Black develop with tempo by attacking it (...Nc6, ...Nf6)."
           }
         },
-        { move: "Nc6", why: "Defends e5 while developing." },
-        { move: "Bc4", why: "Develops toward f7, the weakest point in Black's camp." },
         // ...
       ]
     },
     {
       name: "Two Knights Defense",
-      moves: [ /* starts with the same moves, then branches */ ]
+      moves: [
+        { move: "e4" }, { move: "e5" }, // shared moves: no need to repeat `why`
+        // ...then the moves where it branches, with explanations
+      ]
     }
   ]
 }
 ```
 
-- `move`: the move in standard notation (SAN), like `e4`, `Nf3`, `O-O` or `exd5`.
-- `why`: the idea behind the move. Every move has one, for both sides, so openings can later be practiced from either side.
+- `move`: the move in standard notation (SAN), like `e4`, `Nf3`, `O-O`, `exd5` or `Bb5+`.
+- `why`: the idea behind the move. Every move has one, for both sides. A move shared by several variations only needs it once.
 - `mistakes` (optional): explanations for specific common wrong moves.
+- Your moves must be the same in every variation that reaches the same position (the opponent's moves can branch).
 
-### Data checker
+## Checking and testing
 
-A script (`npm run check`) goes through every opening file and checks that:
-- every move is legal
-- variations that share moves agree with each other (e.g. two variations can't have you playing different moves in the same position)
-- every move has a `why`
-- every `mistakes` entry is a legal move in that position
-
-Run it after adding or editing an opening, so mistakes in the data are caught before you practice them.
+- `npm run check`: offline. Checks the opening files for illegal moves, missing explanations, conflicts between variations and badly written mistakes. Run it after every opening change. (The publish step runs it too.)
+- `npm run verify`: online. Compares every move against the Lichess masters database and checks the engine evaluation at the end of each line. It verifies the **moves**, not the **explanations**: those still need a human read.
+- `npm run test:browser`: opens the site in Chrome and clicks through every main feature (Learn, Quiz, wrong moves, sounds, a Black opening, Mixed quiz, phone layout). Run it after every app change.
 
 ## Folder structure
 
 ```
 Chess Opening Practice/
-├── plan.md
-├── index.html
-├── package.json
+├── CLAUDE.md              # guide for Claude in future chats: commands, workflow, gotchas
+├── plan.md                # this file
+├── README.md
+├── index.html             # the page skeleton
+├── vite.config.js         # build settings + installable app (PWA) settings
+├── public/icons/          # app icons
+├── .github/workflows/deploy.yml   # check, build and publish on every push
 ├── src/
-│   ├── main.js            # starts the app, switches between screens
-│   ├── trainer.js         # practice logic: whose turn, check your move, pick variations
-│   ├── openingTree.js     # merges variations into a tree
-│   ├── board.js           # sets up the chessground board
-│   ├── quiz.js            # quiz mode: order of openings, scoring
+│   ├── main.js            # connects everything: modes, Learn, Quiz, Mixed quiz, settings
+│   ├── trainer.js         # quiz logic for one variation
+│   ├── openingTree.js     # merges variations into a move tree
+│   ├── mixedQuiz.js       # builds the Mixed quiz list
+│   ├── board.js           # the chessground board
+│   ├── sound.js           # synthesized move sounds
+│   ├── style.css
 │   ├── ui/
-│   │   ├── sidebar.js     # the opening panel on the left
-│   │   └── panel.js       # the panel next to the board: status, feedback, buttons
-│   ├── openings/
-│   │   ├── index.js       # list of all openings
-│   │   ├── italian-game.js
-│   │   └── ...
-│   └── style.css
+│   │   ├── sidebar.js     # openings list
+│   │   ├── panel.js       # right-hand panel
+│   │   ├── mixedSetup.js  # Mixed quiz setup screen
+│   │   └── menu.js        # ☰ menu on tablet/phone
+│   └── openings/
+│       ├── index.js       # list of all openings
+│       └── *.js           # one file per opening
 └── scripts/
-    └── check-openings.js  # the data checker
+    ├── check-openings.js  # npm run check
+    ├── verify-openings.js # npm run verify
+    └── browser-test.js    # npm run test:browser
 ```
 
-## Build steps
+## Build history
 
-We'll do these one at a time, and check each in the browser before moving on. ✅ = done.
-
-1. ✅ **Setup:** create the Vite project, install chess.js and chessground, and show a board on the page.
-2. ✅ **Legal moves only:** connect chess.js to the board so only legal moves can be made.
-3. ✅ **Opening data:** define the file format, write the Italian Game, and build the tree that merges its variations.
-4. ✅ **Data checker:** write `npm run check`.
-5. ✅ **Opening panel + practice mode:** the panel on the left; the computer plays book moves, your moves are checked, wrong moves are taken back with a hint, and you retry. "Line complete" with a mistake count and a "Practice again" button.
-6. ✅ **Learn mode:** the Learn | Quiz switch, stepping through a variation with explanations, and a move list in both modes.
-7. ✅ **The rest of the starting openings:** write the other 7 openings and run the checker on each.
-8. ✅ **Mixed quiz:** choose openings, quiz them in a row, and see the results screen (with "Retry lines with mistakes").
-9. ✅ **Layout for every screen:** a bigger board, a fixed-size panel on the right, a ☰ menu on tablets and phones.
-10. ✅ **Publish the website:** live at https://willcardosostudio.github.io/chess-opening-practice/ and republished automatically on every push to `main`.
-11. ✅ **Installable app (PWA):** app icon, opens full screen, works offline, updates itself. No App Store needed.
-12. **(Optional, not planned) App Store / Google Play with Capacitor:** skipped for now, since it costs $99/year for Apple and the installable app covers personal use.
-
-## Website and phone app
-
-The same code can become all three of these, one after another:
-
-1. **Website:** publish it for free (e.g. GitHub Pages or Netlify), so it works from any browser without running the server.
-2. **Installable app (PWA):** add an app icon, a manifest and offline support. On a phone you can then "Add to Home Screen" and it opens full screen like a normal app, even without internet. Free, and no app store needed.
-3. **App Store / Google Play (optional):** wrap the same website in a native app shell with [Capacitor](https://capacitorjs.com). This needs Xcode (for iPhone), an Apple developer account ($99/year) and/or a Google Play account ($25 once).
-
-## Checking the openings
-
-- `npm run check`: offline. Checks the opening files for illegal moves, missing explanations and conflicts between variations. Run it after every change.
-- `npm run verify`: online. Compares every move against the Lichess masters database (how often strong players chose it) and checks the engine evaluation at the end of each line. It verifies the **moves**, not the **explanations**: those still need a human read.
+1. ✅ Setup: Vite project, chess.js and chessground, a board on the page.
+2. ✅ Legal moves only.
+3. ✅ Opening data format, the Italian Game, and the tree that merges variations.
+4. ✅ Data checker (`npm run check`).
+5. ✅ Openings list + Quiz mode.
+6. ✅ Learn mode and the move list.
+7. ✅ The other 7 openings.
+8. ✅ Mixed quiz, plus `npm run verify` against the Lichess masters database.
+9. ✅ Layout for every screen.
+10. ✅ Published on GitHub Pages with automatic publishing.
+11. ✅ Installable app (PWA).
+12. ✅ Polish: one opening open at a time, wooden move sounds, settings, browser test.
+13. ⏭️ App Store / Google Play (Capacitor): skipped on purpose. It costs $99/year for Apple, and the installable app covers personal use.
 
 ## Notes
 
-- Claude will write the explanations. They should be checked by someone who knows the openings (you!), and if anything seems off, tell Claude or edit the file directly.
-- chessground's license (GPL-3) is fine for a personal website. It only matters if the code is ever sold or kept closed while being distributed.
+- Claude writes the explanations. They should be checked by someone who knows the openings (you!); if anything seems off, tell Claude or edit the file directly.
+- chessground's license (GPL-3) is fine for a public personal website.
