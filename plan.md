@@ -13,7 +13,7 @@ Memorize first, then understand: every move comes with a short explanation of th
 - **Wrong (but legal) move:** the piece goes back to where it was and you see:
   - a specific explanation of why your move is worse, if one has been written for it
   - otherwise, the general reason the book move is played
-  - Then you retry. After 3 wrong tries, a **Show move** button appears.
+  - Then you retry.
 - **End of a line:** you see a "Line complete" message with how many mistakes you made, and you can practice the same line again, try another variation, or go back to the menu.
 - **No game playing.** Practice stops at the end of the book line.
 
@@ -21,10 +21,12 @@ Memorize first, then understand: every move comes with a short explanation of th
 
 ### First version
 1. **Opening panel** on the left: openings grouped by the side you play (White or Black). Clicking an opening opens a dropdown with its variations (plus "Random variation"). Openings without variations yet show as "coming soon". Clicking a variation resets the board on the right and starts practice.
-2. **Practice mode:** practice one opening, with either a random variation or one you choose.
-3. **Quiz mode:** pick several openings (or all of them) and play through them one after another. At the end you get a score: lines completed without mistakes, and total mistakes.
-4. **Explanations** for every move, shown when you get a move wrong. There is also an optional "show explanations as I go" toggle, for learning a new opening.
-5. **Move list** next to the board, showing the moves played so far.
+2. **Learn | Quiz switch** at the top of the left panel (remembered between visits):
+   - **Learn mode:** step through a variation with Previous / Next (or the arrow keys). Every move shows its explanation, and your moves also show common mistakes to avoid. The move list is clickable to jump around.
+   - **Quiz mode:** the computer plays the opponent's book moves and you have to find yours (see "How it works" above). Works with one variation or "Random variation".
+3. **Mixed quiz:** pick several openings (or all of them) and quiz them one after another. At the end you get a score: lines completed without mistakes, and total mistakes.
+4. **Explanations** for every move: shown in Learn mode, and when you get a move wrong in Quiz mode.
+5. **Move list** next to the board.
 
 ### Later
 - Practice any opening from **either side**, e.g. playing the Italian as Black. The data format already supports this.
@@ -150,9 +152,9 @@ We'll do these one at a time, and check each in the browser before moving on. �
 3. ✅ **Opening data:** define the file format, write the Italian Game, and build the tree that merges its variations.
 4. ✅ **Data checker:** write `npm run check`.
 5. ✅ **Opening panel + practice mode:** the panel on the left; the computer plays book moves, your moves are checked, wrong moves are taken back with a hint, and you retry. "Line complete" with a mistake count and a "Practice again" button.
-6. **Explanations, polished:** a "Show move" button after 3 wrong tries, a move list, and the "show explanations as I go" toggle.
+6. ✅ **Learn mode:** the Learn | Quiz switch, stepping through a variation with explanations, and a move list in both modes.
 7. **The rest of the starting openings:** write the other 7 openings and run the checker on each.
-8. **Quiz mode:** choose openings, play them in a row, and see the results screen.
+8. **Mixed quiz:** choose openings, quiz them in a row, and see the results screen.
 9. **Polish:** layout, colors, and making sure it works on a phone screen.
 
 ## Notes

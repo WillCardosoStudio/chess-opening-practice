@@ -1,5 +1,5 @@
-// The panel next to the board: whose turn it is, feedback on your moves,
-// and buttons like "Practice again".
+// The panel next to the board: whose turn it is, feedback and explanations,
+// the move list, and buttons like "Next" or "Practice again".
 
 function el(tag, className, text) {
   const element = document.createElement(tag);
@@ -10,9 +10,11 @@ function el(tag, className, text) {
 
 // status:   big line at the top, e.g. "Your move"
 // detail:   smaller line under it (optional)
-// feedback: { kind: 'wrong' | 'correct', title, paragraphs: [text, ...] } (optional)
-// actions:  [{ label, onClick }] buttons (optional)
-export function renderPanel(container, { status, detail, feedback, actions = [] }) {
+// feedback: { kind: 'wrong' | 'correct' | 'info', title, paragraphs: [text, ...] } (optional)
+// moves:    { list: ['e4', 'e5', ...], current: index of the highlighted move or -1,
+//             onSelect(index) (optional: makes the moves clickable) } (optional)
+// actions:  [{ label, onClick, disabled }] buttons (optional)
+export function renderPanel(container, { status, detail, feedback, moves, actions = [] }) {
   container.replaceChildren();
   container.append(el('p', 'status', status));
   if (detail) container.append(el('p', 'detail', detail));
@@ -29,9 +31,33 @@ export function renderPanel(container, { status, detail, feedback, actions = [] 
     for (const action of actions) {
       const button = el('button', 'action', action.label);
       button.type = 'button';
+      button.disabled = Boolean(action.disabled);
       button.addEventListener('click', action.onClick);
       row.append(button);
     }
     container.append(row);
   }
+
+  if (moves && moves.list.length) container.append(renderMoveList(moves));
+}
+
+// The moves in pairs: "1. e4 e5  2. Nf3 Nc6 ..."
+function renderMoveList({ list, current, onSelect }) {
+  const wrapper = el('ol', 'move-list');
+  for (let ply = 0; ply < list.length; ply += 2) {
+    const row = el('li');
+    row.append(el('span', 'move-number', `${ply / 2 + 1}.`));
+    for (const i of [ply, ply + 1]) {
+      if (i >= list.length) break;
+      const move = el(onSelect ? 'button' : 'span', 'move', list[i]);
+      if (onSelect) {
+        move.type = 'button';
+        move.addEventListener('click', () => onSelect(i));
+      }
+      if (i === current) move.classList.add('current');
+      row.append(move);
+    }
+    wrapper.append(row);
+  }
+  return wrapper;
 }

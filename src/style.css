@@ -259,3 +259,96 @@ button {
     width: min(560px, calc(100vw - 48px));
   }
 }
+
+/* ---------- Learn / Quiz switch ---------- */
+
+.mode-toggle {
+  display: flex;
+  background: var(--panel-bg);
+  border-radius: 8px;
+  padding: 3px;
+  margin: 0 8px 4px;
+}
+
+.mode-toggle button {
+  flex: 1;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 0;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.mode-toggle button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* "Random variation" only makes sense in Quiz mode. */
+.learn-mode .variation.random {
+  display: none;
+}
+
+/* ---------- Explanations in Learn mode ---------- */
+
+.feedback-info {
+  border-color: #6b9bd1;
+}
+
+.feedback-info .feedback-title {
+  color: #8fb6e3;
+}
+
+.action:disabled {
+  opacity: 0.4;
+  cursor: default;
+  filter: none;
+}
+
+/* ---------- Move list ---------- */
+
+.move-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--hover);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 2px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.move-list li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.move-number {
+  color: var(--muted);
+  width: 2em;
+}
+
+.move {
+  background: none;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font: inherit;
+  color: var(--text);
+}
+
+button.move {
+  cursor: pointer;
+}
+
+button.move:hover {
+  background: var(--hover);
+}
+
+.move.current {
+  background: var(--accent);
+  color: #fff;
+}
