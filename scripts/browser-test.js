@@ -137,6 +137,20 @@ try {
   check('No sounds when switched off', (await knocks()) === before);
   await page.click('#sound-setting');
 
+  // Piece designs: switching changes the board and is remembered
+  const pawnImage = () => page.$eval('#board piece.white.pawn', (e) => getComputedStyle(e).backgroundImage);
+  const classicPawn = await pawnImage();
+  const designs = await page.$$eval('#piece-sets input', (els) => els.map((e) => e.value));
+  const pawns = new Set();
+  for (const design of designs) {
+    await page.click(`#piece-sets input[value="${design}"]`);
+    pawns.add(await pawnImage());
+  }
+  check('Each piece design looks different', designs.length === 6 && pawns.size === 6, designs.join(', '));
+  check('Piece design is remembered', (await page.evaluate(() => localStorage.getItem('pieces'))) === designs.at(-1));
+  await page.click('#piece-sets input[value="classic"]');
+  check('Classic pieces come back', (await pawnImage()) === classicPawn);
+
   // A Black opening: board flipped, opponent moves first
   await clickText('summary', 'Caro-Kann');
   await clickText('.variation', 'Exchange');
@@ -183,6 +197,68 @@ try {
   check('Phone: menu closes after choosing', !(await page.$eval('#layout', (e) => e.classList.contains('menu-open'))));
   const board = await page.$eval('#board', (e) => e.getBoundingClientRect().width);
   check('Phone: board fills the width', board > 350, `${Math.round(board)}px`);
+
+  // No piece of any design may touch the board's numbers and letters. Puts every
+  // kind of piece on every labelled square, then compares a picture of only the
+  // pieces with a picture of only the labels.
+  for (const [screen, width, height] of [['computer', 1440, 900], ['tablet', 820, 1180], ['phone', 375, 740]]) {
+    await page.setViewport({ width, height, deviceScaleFactor: 2 });
+    await page.reload({ waitUntil: 'networkidle0' });
+    const style = await page.addStyleTag({
+      content: `cg-board { background: #fff !important } cg-board > * { display: none }
+        .only-labels piece, .only-pieces coords { visibility: hidden !important }
+        #board coord { color: #000 !important } #board piece { filter: brightness(0) }`,
+    });
+    await page.evaluate(() => {
+      const layer = document.createElement('div'); // on top of the board, whose own pieces are hidden
+      document.querySelector('cg-container').append(layer);
+      const size = document.querySelector('cg-board').clientWidth / 8;
+      for (let x = 0; x < 8; x++) for (let y = 0; y < 8; y++) {
+        if (x > 0 && y < 7) continue; // only the left column and bottom row have labels
+        for (const color of ['white', 'black']) for (const role of ['pawn', 'knight', 'bishop', 'rook', 'queen', 'king']) {
+          const piece = document.createElement('piece');
+          piece.className = `${color} ${role}`;
+          piece.style.transform = `translate(${x * size}px, ${y * size}px)`;
+          layer.append(piece);
+        }
+      }
+    });
+    const picture = async (what) => {
+      await page.evaluate((name) => (document.body.className = name), what);
+      await sleep(80);
+      return 'data:image/png;base64,' + (await (await page.$('#board cg-board')).screenshot({ encoding: 'base64' }));
+    };
+    const touching = [];
+    for (const design of designs) {
+      await page.$eval(`#piece-sets input[value="${design}"]`, (e) => e.click());
+      await sleep(120); // let the new pictures load
+      const result = await page.evaluate(async (urls) => {
+        const [labels, pieces] = await Promise.all(urls.map(async (src) => {
+          const image = new Image();
+          image.src = src;
+          await image.decode();
+          const context = new OffscreenCanvas(image.width, image.height).getContext('2d');
+          context.drawImage(image, 0, 0);
+          return context.getImageData(0, 0, image.width, image.height);
+        }));
+        const w = labels.width - 4; // ignore the picture's outer edge
+        const h = labels.height - 4;
+        const dark = (picture, x, y) => picture.data[(y * labels.width + x) * 4] < 190;
+        let labelPixels = 0, piecePixels = 0, overlap = 0;
+        for (let y = 1; y < h; y++) for (let x = 1; x < w; x++) {
+          if (dark(pieces, x, y)) piecePixels++;
+          if (!dark(labels, x, y)) continue;
+          labelPixels++;
+          // also counts pieces right next to a label
+          for (const [i, j] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) if (dark(pieces, x + i, y + j)) overlap++;
+        }
+        return { labelPixels, piecePixels, overlap };
+      }, [await picture('only-labels'), await picture('only-pieces')]);
+      if (result.overlap || !result.labelPixels || !result.piecePixels) touching.push(`${design} ${JSON.stringify(result)}`);
+    }
+    check(`No piece touches a number or letter (${screen})`, touching.length === 0, touching.join(', '));
+    await style.evaluate((e) => e.remove());
+  }
 
   check('No errors in the browser', errors.length === 0, errors.join(' / '));
 } catch (error) {

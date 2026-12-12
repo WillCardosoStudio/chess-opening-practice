@@ -45,6 +45,8 @@ The GitHub Actions workflow (`.github/workflows/deploy.yml`) runs `npm run check
 | `src/mixedQuiz.js` | Builds and shuffles the list of lines for a Mixed quiz |
 | `src/board.js` | chessground board setup; `showPosition()` syncs it with chess.js and sets which side may move |
 | `src/sound.js` | Synthesized wooden move sound (Web Audio, no files); captures are one higher, crisper knock |
+| `src/pieceSets.js` | The piece designs in Settings, and each one's size/position on the board |
+| `src/pieces/<design>/*.svg` | Piece pictures (credits and licences: `public/piece-credits.txt`) |
 | `src/ui/sidebar.js` | Opening list (only one opening open at a time) |
 | `src/ui/panel.js` | Right-hand panel: status, buttons (always above the explanation), feedback, move list |
 | `src/ui/mixedSetup.js` | Mixed quiz setup screen |
@@ -64,10 +66,12 @@ The GitHub Actions workflow (`.github/workflows/deploy.yml`) runs `npm run check
 - **Explanations aren't machine-verified.** `npm run verify` checks the moves only. When writing new explanations, be accurate and ask the user to review them.
 - **Layout:** three columns at ≥1100px (sidebar | board | fixed 380px panel), ☰ menu below that, single column under 800px. The board is sized with container query units (`min(100cqw, 100cqh)`) and `align-items: flex-start` stops it stretching. `.main` has `overflow: hidden` because chessground's a-h labels stick out 2px.
 - **chessground:** the `cg-wrap` and `orientation-black` classes are on `#board` itself. It redraws on resize by itself (ResizeObserver).
+- **Pieces and labels must never touch** (user's request). Piece sizes (`fit` in `pieceSets.js`) and `--label-size` in `style.css` are tuned together; `npm run test:browser` checks every design at three screen sizes.
+- **Adding a piece design:** only use openly licensed ones (several Lichess sets are non-commercial only), and add it to `public/piece-credits.txt`.
 - **Paths:** keep asset paths relative (the site lives in a sub-folder on GitHub Pages). Put static files in `public/`.
 - **PWA:** the service worker is only active in the built site, not in `npm run dev`. To test offline behavior, build, serve `dist/` from a sub-folder, and use puppeteer's `page.setOfflineMode(true)`.
 - **Sound:** browsers only allow audio after a user gesture; `sound.js` starts the AudioContext lazily. iPhones in silent mode don't play web audio.
-- **localStorage keys:** `mode` (learn/quiz), `mixedSettings`, `sound` (on/off).
+- **localStorage keys:** `mode` (learn/quiz), `mixedSettings`, `sound` (on/off), `pieces` (id of the chosen piece design).
 - **Testing tip:** in Chrome, elements inside a *closed* `<details>` can still report a bounding box, so test helpers must check `element.checkVisibility()` before clicking.
 - **Lichess explorer API** writes castling as king-takes-rook (`e1h1`); `verify-openings.js` matches moves by SAN for that reason. The masters endpoint works without login; the lichess-games endpoint needs auth.
 - **`npm audit` warnings** (glob/minimatch) come from build-only dependencies of vite-plugin-pwa; they never ship to users. Don't run `npm audit fix --force`.

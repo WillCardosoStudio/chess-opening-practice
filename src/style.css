@@ -217,13 +217,13 @@ button {
 .board {
   --board-size: min(100cqw, 100cqh);
   --light-square: #f0d9b5;
-  --dark-square: #875632;
+  --dark-square: #6a5f55;
   /* Pieces are drawn a little smaller than their square and slightly high, and
      labels are sized to the corner that leaves free, so no piece ever touches a
-     label. These three belong together: if you change one, recheck the others. */
-  --piece-size: 86%;
-  --piece-top: 21%;
-  --label-size: 0.2; /* share of one square */
+     label. The piece numbers come from pieceSets.js (each design has its own). */
+  --piece-size: var(--piece-size-large);
+  --piece-top: var(--piece-top-large);
+  --label-size: 0.16; /* share of one square */
   width: var(--board-size);
   aspect-ratio: 1 / 1;
   flex-shrink: 0;
@@ -234,10 +234,24 @@ button {
 }
 
 .board.cg-wrap piece {
-  background-size: var(--piece-size);
-  background-position: 50% var(--piece-top);
+  background-size: calc(var(--piece-size) * 100%);
+  background-position: 50% calc(var(--board-size) / 8 * var(--piece-top));
   background-repeat: no-repeat;
 }
+
+/* Piece designs other than Classic (pieceSets.js fills in the pictures). */
+.custom-pieces.cg-wrap piece.pawn.white { background-image: var(--white-pawn); }
+.custom-pieces.cg-wrap piece.knight.white { background-image: var(--white-knight); }
+.custom-pieces.cg-wrap piece.bishop.white { background-image: var(--white-bishop); }
+.custom-pieces.cg-wrap piece.rook.white { background-image: var(--white-rook); }
+.custom-pieces.cg-wrap piece.queen.white { background-image: var(--white-queen); }
+.custom-pieces.cg-wrap piece.king.white { background-image: var(--white-king); }
+.custom-pieces.cg-wrap piece.pawn.black { background-image: var(--black-pawn); }
+.custom-pieces.cg-wrap piece.knight.black { background-image: var(--black-knight); }
+.custom-pieces.cg-wrap piece.bishop.black { background-image: var(--black-bishop); }
+.custom-pieces.cg-wrap piece.rook.black { background-image: var(--black-rook); }
+.custom-pieces.cg-wrap piece.queen.black { background-image: var(--black-queen); }
+.custom-pieces.cg-wrap piece.king.black { background-image: var(--black-king); }
 
 /* Board numbers and letters: bold, and they grow with the board.
    Numbers sit in the top-left corner of their square, letters bottom-right.
@@ -279,6 +293,15 @@ button {
 .board.orientation-white coords[class] coord:nth-child(even),
 .board.orientation-black coords[class] coord:nth-child(odd) {
   color: var(--dark-square);
+}
+
+/* Smaller boards (tablet): smaller pieces leave room for readable labels. */
+@media (max-width: 1099px) {
+  .board {
+    --piece-size: var(--piece-size-medium);
+    --piece-top: var(--piece-top-medium);
+    --label-size: 0.2;
+  }
 }
 
 /* The panel always has the same size: a fixed width and the full height of
@@ -436,8 +459,8 @@ button {
   .board {
     --board-size: 100cqw;
     /* smaller pieces leave room for readable labels on small squares */
-    --piece-size: 82%;
-    --piece-top: 28%;
+    --piece-size: var(--piece-size-small);
+    --piece-top: var(--piece-top-small);
     --label-size: 0.22;
   }
 
@@ -635,4 +658,68 @@ button.move:hover {
 
 .setting:hover {
   color: var(--text);
+}
+
+.piece-sets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 8px 8px 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.piece-sets legend {
+  padding: 0 2px 6px;
+  color: var(--muted);
+}
+
+.piece-set {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 2px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.piece-set:hover {
+  background: var(--hover);
+}
+
+.piece-set:has(:checked) {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.piece-set:has(:focus-visible) {
+  outline: 2px solid var(--text);
+}
+
+/* The real radio button is invisible, but still works with the keyboard. */
+.piece-set input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.piece-preview.cg-wrap {
+  display: flex;
+  border-radius: 4px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #6a5f55 50%, #f0d9b5 0);
+}
+
+.piece-preview.cg-wrap piece {
+  position: static;
+  width: 32px;
+  height: 32px;
 }

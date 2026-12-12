@@ -25,7 +25,7 @@ Memorize first, then understand: every move comes with a short explanation of th
 2. **Learn | Quiz switch** and a **Mixed quiz** button at the top of the list (the mode is remembered).
 3. **Panel on the right:** status, buttons (always above the explanation so they don't move), explanations, and the move list.
 4. **Move sounds:** a synthesized wooden knock for every move; captures play one higher, crisper knock. Works offline.
-5. **Settings** at the bottom of the openings list: "Move sounds" on/off (remembered).
+5. **Settings** at the bottom of the openings list: "Move sounds" on/off, and a choice of six piece designs (both remembered).
 6. **Layout for every screen:**
    - Computer: openings list | board as big as fits | fixed-size panel.
    - Tablet: the openings list becomes a slide-out ☰ menu; board and panel side by side.

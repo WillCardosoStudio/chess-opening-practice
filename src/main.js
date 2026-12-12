@@ -17,6 +17,7 @@ import { renderSidebar } from './ui/sidebar.js';
 import { renderPanel } from './ui/panel.js';
 import { renderMixedSetup } from './ui/mixedSetup.js';
 import { closeMenu, openMenu } from './ui/menu.js';
+import { setUpPieceSets } from './pieceSets.js';
 import { isSoundOn, playMoveSound, setSoundOn } from './sound.js';
 
 document.getElementById('not-loaded')?.remove();
@@ -403,6 +404,8 @@ soundSetting.addEventListener('change', () => {
   setSoundOn(soundSetting.checked);
   if (soundSetting.checked) playMoveSound('e4'); // a sample, so you hear what it sounds like
 });
+
+setUpPieceSets(document.getElementById('piece-sets'), document.getElementById('board'));
 
 // ---------- Start ----------
 
