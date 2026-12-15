@@ -96,7 +96,7 @@ try {
   await page.reload({ waitUntil: 'networkidle0' });
 
   check('Welcome screen', (await panel()).startsWith('Pick an opening'));
-  check('8 openings listed', (await page.$$('.opening')).length === 8);
+  check('9 openings listed', (await page.$$('.opening')).length === 9);
 
   // Only one opening open at a time
   await clickText('summary', 'Italian Game');

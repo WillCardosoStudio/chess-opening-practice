@@ -9,6 +9,7 @@ import londonSystem from './london-system.js';
 import sicilianDefense from './sicilian-defense.js';
 import frenchDefense from './french-defense.js';
 import caroKannDefense from './caro-kann-defense.js';
+import scandinavianDefense from './scandinavian-defense.js';
 import queensGambitDeclined from './queens-gambit-declined.js';
 
 export const openings = [
@@ -21,6 +22,7 @@ export const openings = [
   sicilianDefense,
   frenchDefense,
   caroKannDefense,
+  scandinavianDefense,
   queensGambitDeclined,
 ];
 

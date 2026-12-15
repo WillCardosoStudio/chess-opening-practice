@@ -34,7 +34,7 @@ Memorize first, then understand: every move comes with a short explanation of th
 
 ## Openings included
 
-8 openings, 23 variations, each about 7 to 10 moves deep. All moves are checked against the Lichess masters database (`npm run verify`).
+9 openings, 26 variations, each about 7 to 10 moves deep. All moves are checked against the Lichess masters database (`npm run verify`).
 
 **You play White**
 - Italian Game: Giuoco Piano (Pianissimo), Two Knights Defense
@@ -46,6 +46,7 @@ Memorize first, then understand: every move comes with a short explanation of th
 - Sicilian Defense: Najdorf English Attack (6.Be3), Najdorf Classical (6.Be2), Alapin (2.c3)
 - French Defense: Advance, Exchange, Classical Steinitz
 - Caro-Kann Defense: Advance, Classical, Exchange
+- Scandinavian Defense: Main Line (8.Nd5), Main Line (8.Qe2), 3.Nf3
 - Queen's Gambit Declined: Tartakower, Exchange, Catalan
 
 ## Ideas for later
